@@ -10,21 +10,23 @@
   });
 
   toggle.addEventListener('click', function () {
-    toggle.classList.toggle('active');
+    var isOpen = toggle.classList.toggle('active');
     links.classList.toggle('active');
+    toggle.setAttribute('aria-label', isOpen ? 'Menu sluiten' : 'Menu openen');
   });
 
   links.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () {
       toggle.classList.remove('active');
       links.classList.remove('active');
+      toggle.setAttribute('aria-label', 'Menu openen');
     });
   });
 
   copyBtn.addEventListener('click', function () {
     var email = 'webstudiogroningen@outlook.com';
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(showFeedback, fallbackCopy);
+      navigator.clipboard.writeText(email).then(showCopyFeedback, fallbackCopy);
     } else {
       fallbackCopy();
     }
@@ -37,24 +39,44 @@
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      showFeedback();
+      showCopyFeedback();
     }
-    function showFeedback() {
+    function showCopyFeedback() {
       feedback.textContent = 'E-mailadres gekopieerd!';
       feedback.classList.add('show');
       setTimeout(function () { feedback.classList.remove('show'); }, 2500);
     }
   });
 
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.fade-up').forEach(function (el) {
-    observer.observe(el);
+  if (!prefersReducedMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  document.querySelectorAll('.glow-card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      if (prefersReducedMotion) return;
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      card.style.setProperty('--glow-x', x + 'px');
+      card.style.setProperty('--glow-y', y + 'px');
+    });
   });
 })();
