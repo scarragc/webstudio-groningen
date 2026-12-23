@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Boody's Trimsalon — Hondentrimsalon Groningen Lewenborg</title>
+<meta name="description" content="Boody's Trimsalon: hondentrimsalon in Groningen Lewenborg. Professioneel trimmen, wassen en verzorgen. Maak een afspraak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f0f5f3;--card:#ffffff;--raised:#e6ede9;
+  --text:#1a2e24;--text-sec:#4a6356;--text-muted:#6b8577;
+  --accent:#2e7d5b;--accent-dark:#236347;--accent-light:#dff0e8;
+  --warm:#8b6f47;
+  --hairline:rgba(26,46,36,0.08);
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --font:"DM Sans",system-ui,sans-serif;
+}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* Promo bar */
+.promo-bar{
+  background:var(--text);color:#dfe9e3;
+  font-size:13px;line-height:20px;
+  padding:10px 20px;text-align:center;
+}
+.promo-bar a{color:#dfe9e3;text-decoration:underline;text-underline-offset:2px}
+.promo-bar a:hover{opacity:.8}
+
+/* Nav */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;background:var(--card);
+  border-bottom:1px solid var(--hairline);
+  position:sticky;top:0;z-index:10;
+}
+.nav-logo{font-size:18px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-0.01em}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-fb{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:var(--radius-sm);
+  color:var(--text-muted);text-decoration:none;
+  transition:background 160ms var(--ease);
+}
+.nav-fb:hover{background:var(--raised)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#fff;
+  font-size:14px;font-weight:500;line-height:1;
+  padding:12px 20px;border-radius:var(--radius-md);
+  text-decoration:none;
+  transition:background 180ms var(--ease);
+}
+.nav-cta:hover{background:var(--accent-dark)}
+
+/* Hero */
+.hero{
+  padding:56px 20px 48px;
+  background:var(--card);border-bottom:1px solid var(--hairline);
+}
+.hero-inner{max-width:560px}
+.hero-review{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--text-sec);margin-bottom:24px;
+}
+.hero-stars{display:flex;gap:2px;color:var(--warm)}
+.hero h1{
+  font-size:36px;line-height:1.1;font-weight:600;
+  letter-spacing:-0.02em;margin-bottom:16px;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{
+  font-size:17px;line-height:1.5;color:var(--text-sec);
+  margin-bottom:32px;max-width:480px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:#25D366;color:#fff;
+  font-family:var(--font);font-size:16px;font-weight:500;line-height:1;
+  padding:16px 24px;border-radius:var(--radius-md);
+  text-decoration:none;border:none;cursor:pointer;
+  min-height:48px;
+  transition:background 180ms var(--ease),transform 120ms var(--ease);
+}
+.btn-wa:hover{background:#1fbe5d}
+.btn-wa:active{transform:scale(0.98)}
+.btn-call{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--raised);color:var(--text);
+  font-family:var(--font);font-size:16px;font-weight:500;line-height:1;
+  padding:16px 24px;border-radius:var(--radius-md);
+  text-decoration:none;border:1px solid var(--hairline);
+  min-height:48px;
+  transition:background 180ms var(--ease),transform 120ms var(--ease);
+}
+.btn-call:hover{background:#d9e5de}
+.btn-call:active{transform:scale(0.98)}
+
+/* Badge row */
+.badge-row{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:24px 20px;border-bottom:1px solid var(--hairline);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--hairline);
+  border-radius:24px;padding:8px 16px;
+  font-size:13px;color:var(--text-sec);
+}
+.badge svg{flex-shrink:0;width:16px;height:16px;color:var(--accent)}
+
+/* Sections */
+section{padding:48px 20px}
+.section-label{
+  font-size:12px;font-weight:500;color:var(--accent);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.section-title{font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-0.01em;margin-bottom:12px}
+.section-sub{font-size:15px;color:var(--text-sec);margin-bottom:32px;max-width:520px}
+
+/* Services list */
+.services{display:grid;gap:12px}
+.svc{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--hairline);
+  border-radius:var(--radius-lg);padding:20px;
+  transition:box-shadow 180ms var(--ease);
+}
+.svc:hover{box-shadow:0 4px 16px rgba(26,46,36,0.05)}
+.svc-icon{
+  flex-shrink:0;width:44px;height:44px;
+  border-radius:var(--radius-sm);background:var(--accent-light);
+  display:flex;align-items:center;justify-content:center;
+}
+.svc-icon svg{width:22px;height:22px;color:var(--accent)}
+.svc h3{font-size:16px;font-weight:500;margin-bottom:4px}
+.svc p{font-size:14px;color:var(--text-sec);line-height:1.5}
+
+/* About */
+.about-card{
+  background:var(--card);border:1px solid var(--hairline);
+  border-radius:var(--radius-lg);padding:28px;
+}
+.about-card p{font-size:15px;color:var(--text-sec);line-height:1.6}
+.about-card p+p{margin-top:12px}
+
+/* Contact */
+.contact{background:var(--card);border-top:1px solid var(--hairline)}
+.contact-grid{display:grid;gap:20px}
+.contact-block h3{font-size:14px;font-weight:500;color:var(--text-muted);margin-bottom:8px}
+.contact-block p,.contact-block a{font-size:15px;color:var(--text);text-decoration:none;line-height:1.5}
+.contact-block a:hover{text-decoration:underline}
+.contact-block .addr{color:var(--text-sec);text-decoration:underline;text-underline-offset:2px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Social */
+.social-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;color:var(--accent);text-decoration:none;
+  padding:10px 16px;border:1px solid var(--hairline);
+  border-radius:var(--radius-md);background:var(--card);
+  transition:background 160ms var(--ease);
+}
+.social-link:hover{background:var(--raised)}
+.social-link svg{width:18px;height:18px}
+
+/* Footer */
+footer{
+  padding:32px 20px;text-align:center;
+  font-size:13px;color:var(--text-muted);line-height:1.6;
+  border-top:1px solid var(--hairline);
+}
+
+/* Responsive */
+@media(min-width:600px){
+  .hero{padding:72px 32px 56px}
+  .hero h1{font-size:48px}
+  section{padding:64px 32px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .contact-cta{flex-direction:row}
+  .badge-row{padding:24px 32px}
+}
+@media(min-width:900px){
+  .hero{padding:88px 48px 72px}
+  .hero h1{font-size:56px}
+  section{padding:80px 48px}
+  .section-title{font-size:32px}
+  .badge-row{padding:24px 48px}
+}
+@media(min-width:1200px){
+  .hero,.contact,section,footer,.promo-bar,.badge-row{
+    max-width:1200px;margin-left:auto;margin-right:auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="promo-bar">
+  Gratis voorbeeld-website voor Boody's Trimsalon, gemaakt door <a href="https://webstudiogroningen.pages.dev/">WebStudio Groningen</a> — Bevalt dit? <a href="https://wa.me/31644691038">App 06 4469 1038</a>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Boody's Trimsalon</a>
+  <div class="nav-links">
+    <a href="https://www.facebook.com/boodystrimsalon" target="_blank" rel="noopener" class="nav-fb" aria-label="Boody's Trimsalon op Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="tel:+31636190069" class="nav-cta" aria-label="Bel Boody's Trimsalon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Bel ons
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-review">
+      <div class="hero-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" opacity="0.4"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      4,4/5 op Google (+40 reviews)
+    </div>
+    <h1>Jouw hond in <span>goede handen</span></h1>
+    <p>Boody's Trimsalon in Lewenborg, Groningen. Professioneel trimmen, wassen en verzorgen in een ontspannen sfeer.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/31636190069" class="btn-wa" aria-label="WhatsApp Boody's Trimsalon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp ons
+      </a>
+      <a href="tel:+31636190069" class="btn-call" aria-label="Bel 06 36 19 00 69">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Bel 06 36 19 00 69
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="badge-row">
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Alle rassen welkom
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Lewenborg, Groningen
+  </div>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Snel een afspraak
+  </div>
+</div>
+
+<section>
+  <span class="section-label">Diensten</span>
+  <h2 class="section-title">Wat wij voor jouw hond doen</h2>
+  <p class="section-sub">Professionele vachtverzorging, afgestemd op ras en vachttype.</p>
+  <div class="services">
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+      </div>
+      <div>
+        <h3>Wassen &amp; Drogen</h3>
+        <p>Milde shampoo, aangepast aan de vacht. Zorgvuldig drogen voor een zachte, schone vacht.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12L12 12"/><path d="M20 4L8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/></svg>
+      </div>
+      <div>
+        <h3>Trimmen &amp; Knippen</h3>
+        <p>Van complete trimbeurt tot bijknippen. De juiste techniek voor elk ras.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div>
+        <h3>Nagels, Oren &amp; Tanden</h3>
+        <p>Complete verzorging: nagels knippen, oortjes schoonmaken en gebitsverzorging.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <h3>Ontvlooien &amp; Vachtverzorging</h3>
+        <p>Preventieve vachtverzorging en behandeling bij vlooien of huidirritatie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="section-label">Over ons</span>
+  <h2 class="section-title">Boody's Trimsalon in Lewenborg</h2>
+  <div class="about-card">
+    <p>Bij Boody's Trimsalon in de wijk Lewenborg draait alles om het welzijn van jouw hond. In een rustige, vertrouwde omgeving krijgt jouw viervoeter de verzorging die bij het ras past.</p>
+    <p>Bel of app voor openingstijden &amp; afspraken</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="section-label">Contact</span>
+  <h2 class="section-title">Kom langs of neem contact op</h2>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <h3>Adres</h3>
+      <p><a href="https://www.google.com/maps/search/Patrijspoort+10+9733+GG+Groningen" target="_blank" rel="noopener" class="addr">Patrijspoort 10, 9733 GG Groningen</a></p>
+    </div>
+    <div class="contact-block">
+      <h3>Telefoon</h3>
+      <p><a href="tel:+31636190069">06 36 19 00 69</a></p>
+    </div>
+  </div>
+  <div class="contact-cta">
+    <a href="https://wa.me/31636190069" class="btn-wa" aria-label="WhatsApp Boody's Trimsalon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp ons
+    </a>
+    <a href="tel:+31636190069" class="btn-call" aria-label="Bel 06 36 19 00 69">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Bel 06 36 19 00 69
+    </a>
+    <a href="https://www.facebook.com/boodystrimsalon" target="_blank" rel="noopener" class="social-link" aria-label="Volg Boody's Trimsalon op Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Facebook
+    </a>
+  </div>
+</section>
+
+<section>
+  <a href="https://www.google.com/maps/search/Patrijspoort+10+9733+GG+Groningen" target="_blank" rel="noopener" class="map-link" style="display:block;background:var(--raised);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:24px;text-align:center;text-decoration:none;color:var(--text-sec);font-size:14px;transition:background 180ms var(--ease)" aria-label="Route naar Boody's Trimsalon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px;color:var(--text-muted)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Bekijk de route naar Patrijspoort 10, Groningen
+  </a>
+</section>
+
+<footer>
+  Boody's Trimsalon — Patrijspoort 10, 9733 GG Groningen
+</footer>
+
+</body>
+</html>
