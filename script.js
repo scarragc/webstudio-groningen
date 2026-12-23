@@ -42,7 +42,7 @@
       showCopyFeedback();
     }
     function showCopyFeedback() {
-      feedback.textContent = 'E-mailadres gekopieerd!';
+      feedback.textContent = 'E-mailadres gekopieerd';
       feedback.classList.add('show');
       setTimeout(function () { feedback.classList.remove('show'); }, 2500);
     }
@@ -58,7 +58,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(function (el) {
       observer.observe(el);
@@ -68,15 +68,4 @@
       el.classList.add('visible');
     });
   }
-
-  document.querySelectorAll('.glow-card').forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      if (prefersReducedMotion) return;
-      var rect = card.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      card.style.setProperty('--glow-x', x + 'px');
-      card.style.setProperty('--glow-y', y + 'px');
-    });
-  });
 })();
