@@ -20,6 +20,21 @@
   --radius-lg: 16px;
 }
 
+.skip-link {
+  position: absolute; left: -9999px; top: auto;
+  width: 1px; height: 1px; overflow: hidden; z-index: 999;
+}
+.skip-link:focus {
+  position: fixed; top: 8px; left: 8px;
+  width: auto; height: auto;
+  padding: 12px 20px;
+  background: var(--emerald); color: var(--white);
+  border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  z-index: 9999;
+  outline: 2px solid var(--white); outline-offset: 2px;
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
@@ -1029,16 +1044,16 @@ h1 { margin-top: 20px; }
   color: var(--text-on-dark-muted);
 }
 
-.reveal {
+html.js-reveal .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-.reveal.visible {
+html.js-reveal .reveal.visible {
   opacity: 1;
   transform: none;
 }
-.reveal-delay { transition-delay: 0.1s; }
+html.js-reveal .reveal-delay { transition-delay: 0.1s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1047,7 +1062,7 @@ h1 { margin-top: 20px; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .reveal {
+  html.js-reveal .reveal {
     opacity: 1;
     transform: none;
   }

@@ -27,11 +27,11 @@ body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:
 img{display:block;max-width:100%}
 a{color:inherit}
 
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
-.reveal.visible{opacity:1;transform:translateY(0)}
+/* Scroll reveal — progressive enhancement */
+html.js-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
+html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
+  html.js-reveal .reveal{opacity:1;transform:none;transition:none}
 }
 
 /* ── Promo bar ── */
@@ -237,45 +237,30 @@ a{color:inherit}
 }
 .tab-text .btn-wa{font-size:15px;padding:14px 24px}
 
-/* ── Waarom KnipWoef (asymmetric) ── */
-.why-section{position:relative;overflow:hidden}
-.why-section::before{
-  content:"";position:absolute;
-  top:-80px;right:-120px;width:360px;height:360px;
-  background:var(--accent-light);
-  border-radius:60% 40% 50% 50% / 50% 60% 40% 50%;
-  opacity:0.5;pointer-events:none;
-}
-.why-grid{
-  display:grid;gap:24px;
-  position:relative;z-index:1;
-}
-.why-card{
-  background:var(--card);
-  border:1px solid var(--hairline);
-  border-radius:var(--radius-lg);
-  padding:28px;
-  transition:box-shadow 300ms var(--ease);
-}
-.why-card:hover{box-shadow:0 8px 32px rgba(42,33,23,0.06)}
-.why-card:focus-within{box-shadow:0 0 0 2px var(--accent)}
-.why-card-icon{
-  width:44px;height:44px;
-  border-radius:var(--radius-sm);
-  background:var(--accent-light);
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:16px;
-}
-.why-card-icon svg{width:22px;height:22px;color:var(--accent)}
-.why-card h3{font-size:17px;font-weight:500;margin-bottom:8px}
-.why-card p{font-size:14px;line-height:1.6;color:var(--text-sec)}
+/* ── Skip link ── */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:999}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;padding:12px 20px;background:var(--accent);color:#fff;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;z-index:9999;outline:2px solid #fff;outline-offset:2px}
 
-.why-featured{
-  background:var(--accent);color:#fff;border-color:var(--accent);
+/* ── Waarom KnipWoef (editorial) ── */
+.why-editorial{
+  display:grid;gap:32px;
 }
-.why-featured .why-card-icon{background:rgba(255,255,255,0.2)}
-.why-featured .why-card-icon svg{color:#fff}
-.why-featured p{color:rgba(255,255,255,0.82)}
+.why-photo{
+  border-radius:var(--radius-xl);overflow:hidden;
+  aspect-ratio:4/3;
+}
+.why-photo img{width:100%;height:100%;object-fit:cover}
+.why-text{display:flex;flex-direction:column;justify-content:center}
+.why-points{list-style:none;display:grid;gap:24px;margin-top:8px}
+.why-point{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.why-point-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-size:14px;font-weight:600;line-height:32px;text-align:center;
+  flex-shrink:0;
+}
+.why-point h3{font-size:17px;font-weight:500;margin-bottom:4px}
+.why-point p{font-size:14px;line-height:1.6;color:var(--text-sec)}
 
 /* ── Photo showcase ── */
 .showcase{
@@ -376,8 +361,7 @@ footer{
   .hero-content{padding:0 32px 64px}
   .section{padding:88px 32px}
   .tab-layout{grid-template-columns:1fr 1fr}
-  .why-grid{grid-template-columns:1fr 1fr}
-  .why-grid .why-featured{grid-column:1 / -1}
+  .why-editorial{grid-template-columns:7fr 5fr;gap:40px;align-items:center}
   .showcase{grid-template-columns:1fr 1fr 1fr}
   .showcase-item:first-child{grid-column:1 / 3;aspect-ratio:3/2}
   .contact-layout{grid-template-columns:1fr 1fr}
@@ -387,8 +371,7 @@ footer{
   .hero-content{padding:0 48px 80px}
   .section-title{margin-bottom:20px}
   .tab-layout{grid-template-columns:1fr 1fr;gap:48px}
-  .why-grid{grid-template-columns:repeat(3,1fr)}
-  .why-grid .why-featured{grid-column:auto}
+  .why-editorial{gap:48px}
 }
 @media(min-width:1200px){
   .promo-bar,.nav,.hero-content,.section,.trust-band,.contact,footer{
@@ -399,6 +382,8 @@ footer{
 </style>
 </head>
 <body>
+
+<a href="#main-content" class="skip-link">Naar hoofdinhoud</a>
 
 <!-- Promo bar -->
 <div class="promo-bar">
@@ -415,6 +400,7 @@ footer{
 </nav>
 
 <!-- Hero -->
+<main id="main-content">
 <section class="hero">
   <img
     class="hero-img"
@@ -541,32 +527,39 @@ footer{
 </section>
 
 <!-- Waarom KnipWoef -->
-<section class="section why-section reveal">
+<section class="section reveal">
   <span class="section-eyebrow">Waarom KnipWoef</span>
   <h2 class="section-title">Persoonlijke aandacht, rustige sfeer</h2>
   <p class="section-sub">Bij KnipWoef staat het welzijn van jouw hond voorop. Geen haast, geen stress.</p>
 
-  <div class="why-grid">
-    <div class="why-card why-featured">
-      <div class="why-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-      <h3>Rustige, vertrouwde omgeving</h3>
-      <p>Jouw hond wordt individueel behandeld in een kalme sfeer. Geen drukte, geen stress, alle aandacht voor jouw viervoeter.</p>
+  <div class="why-editorial">
+    <div class="why-photo">
+      <img src="./img/knus-dekentje.jpg" alt="Hond knus na de verzorging bij KnipWoef" width="800" height="600" loading="lazy">
     </div>
-    <div class="why-card">
-      <div class="why-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12L12 12"/><path d="M20 4L8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/></svg>
-      </div>
-      <h3>Afgestemd op elke vacht</h3>
-      <p>Elke vacht krijgt de techniek en zorg die erbij past.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      </div>
-      <h3>Snel een afspraak</h3>
-      <p>Bel of stuur een WhatsApp-bericht en je hebt snel een afspraak die past in je schema.</p>
+    <div class="why-text">
+      <ol class="why-points">
+        <li class="why-point">
+          <span class="why-point-num">1</span>
+          <div>
+            <h3>Rustige, vertrouwde omgeving</h3>
+            <p>Jouw hond wordt individueel behandeld in een kalme sfeer. Geen drukte, geen stress, alle aandacht voor jouw viervoeter.</p>
+          </div>
+        </li>
+        <li class="why-point">
+          <span class="why-point-num">2</span>
+          <div>
+            <h3>Afgestemd op elke vacht</h3>
+            <p>Elke vacht krijgt de techniek en zorg die erbij past, van wasbeurt tot volledige trimbehandeling.</p>
+          </div>
+        </li>
+        <li class="why-point">
+          <span class="why-point-num">3</span>
+          <div>
+            <h3>Snel een afspraak</h3>
+            <p>Bel of stuur een WhatsApp-bericht en je hebt snel een afspraak die past in je schema.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -627,6 +620,8 @@ footer{
   </div>
 </section>
 
+</main>
+
 <!-- Footer -->
 <footer>
   Trimsalon KnipWoef — Nico Bulderstraat 40, 9744 HE Groningen
@@ -658,14 +653,21 @@ footer{
     });
   });
 
-  /* Scroll reveal */
+  /* Scroll reveal — progressive enhancement */
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var els=document.querySelectorAll('.reveal');
+  var show=function(el){el.classList.add('visible')};
   var observer=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+      if(e.isIntersecting){show(e.target);observer.unobserve(e.target)}
     });
-  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
+  },{threshold:0,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.bottom<=0||r.top<window.innerHeight){show(el)}else{observer.observe(el)}
+  });
+  setTimeout(function(){els.forEach(function(el){show(el)})},2500);
 })();
 </script>
 </body>

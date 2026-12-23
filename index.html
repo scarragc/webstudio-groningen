@@ -14,6 +14,8 @@
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Naar hoofdinhoud</a>
+
   <header class="navbar" id="navbar">
     <div class="container navbar-inner">
       <a href="#" class="logo" aria-label="WebStudio Groningen">
@@ -27,12 +29,13 @@
         <a href="#contact">Contact</a>
       </nav>
       <a href="#contact" class="btn btn-sm btn-primary nav-cta">Gratis demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu openen">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
+  <main id="main-content">
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text reveal">
@@ -325,6 +328,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -339,7 +343,7 @@
         <a href="#prijzen">Prijzen</a>
         <a href="#contact">Contact</a>
       </nav>
-      <p class="footer-copy">&copy; 2026 WebStudio Groningen &middot; Groningen en omgeving</p>
+      <p class="footer-copy">&copy; 2026 WebStudio Groningen &middot; Groningen en omgeving &middot; <a href="/privacy/">Privacy</a></p>
     </div>
   </footer>
 

@@ -280,8 +280,15 @@ footer{
 .mobile-bar .mb-wa{background:#25D366;color:#fff}
 .mobile-bar .mb-call{background:var(--accent);color:#fff}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
-.reveal.visible{opacity:1;transform:translateY(0)}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:999}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;padding:12px 20px;background:var(--accent);color:#fff;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none;z-index:9999;outline:2px solid #fff;outline-offset:2px}
+
+html.js-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
+html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
+
+.btn-wa:focus-visible,.btn-call:focus-visible,.btn-wa-solid:focus-visible,.btn-outline:focus-visible,.social-fb:focus-visible,.map-block:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-cta:focus-visible,.nav-fb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mobile-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 @media(min-width:600px){
   .hero-content{padding:64px 32px 56px}
@@ -324,12 +331,14 @@ footer{
   footer{padding-bottom:88px}
 }
 @media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
+  html.js-reveal .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
+
+<a href="#main-content" class="skip-link">Naar hoofdinhoud</a>
 
 <div class="promo-bar">
   Gratis voorbeeld-website voor Boody's Trimsalon, gemaakt door <a href="https://webstudiogroningen.pages.dev/">WebStudio Groningen</a> — Bevalt dit? <a href="https://wa.me/31644691038">App 06 4469 1038</a>
@@ -347,6 +356,8 @@ footer{
     </a>
   </div>
 </nav>
+
+<main id="main-content">
 
 <section class="hero">
   <div class="hero-img">
@@ -446,47 +457,47 @@ footer{
   <p class="section-sub reveal">Praktische antwoorden op veelgestelde vragen.</p>
   <div class="faq-list">
     <div class="faq-item reveal">
-      <button class="faq-trigger" aria-expanded="false">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-1">
         <span>Hoe maak ik een afspraak?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </button>
-      <div class="faq-answer">
+      <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-trigger-1">
         <div class="faq-answer-inner">Stuur een WhatsApp-bericht naar 06 36 19 00 69 of bel ons. Vertel welk ras je hond is en welke behandeling je wilt, dan plannen we samen een moment in.</div>
       </div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-trigger" aria-expanded="false">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-2">
         <span>Waar in Lewenborg zitten jullie?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </button>
-      <div class="faq-answer">
+      <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-trigger-2">
         <div class="faq-answer-inner">We zitten aan de Patrijspoort 10 in Lewenborg, 9733 GG Groningen. Gebruik de routeknop hieronder voor de snelste route.</div>
       </div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-trigger" aria-expanded="false">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-3">
         <span>Wat moet ik meenemen?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </button>
-      <div class="faq-answer">
+      <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-trigger-3">
         <div class="faq-answer-inner">Vraag het gerust bij het maken van de afspraak via WhatsApp of telefoon, dan weet je precies wat handig is om mee te nemen.</div>
       </div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-trigger" aria-expanded="false">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-4">
         <span>Kan ik erbij blijven tijdens de behandeling?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </button>
-      <div class="faq-answer">
+      <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-trigger-4">
         <div class="faq-answer-inner">Vraag dit gerust bij het maken van de afspraak via WhatsApp of telefoon.</div>
       </div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-trigger" aria-expanded="false">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="faq-answer-5">
         <span>Hoe lang duurt een behandeling?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </button>
-      <div class="faq-answer">
+      <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-trigger-5">
         <div class="faq-answer-inner">Dat hangt af van het ras, het vachttype en de gewenste behandeling. Vraag bij het maken van de afspraak gerust naar een indicatie.</div>
       </div>
     </div>
@@ -526,6 +537,8 @@ footer{
     Bekijk de route naar Patrijspoort 10, Groningen
   </a>
 </section>
+
+</main>
 
 <footer>
   Boody's Trimsalon — Patrijspoort 10, 9733 GG Groningen
@@ -570,17 +583,20 @@ footer{
     });
   });
 
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var observer=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
-  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var els=document.querySelectorAll('.reveal');
+  var show=function(el){el.classList.add('visible')};
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){show(e.target);observer.unobserve(e.target)}
+    });
+  },{threshold:0,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.bottom<=0||r.top<window.innerHeight){show(el)}else{observer.observe(el)}
+  });
+  setTimeout(function(){els.forEach(function(el){show(el)})},2500);
 })();
 </script>
 </body>
