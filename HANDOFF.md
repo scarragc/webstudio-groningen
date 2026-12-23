@@ -24,6 +24,27 @@ Drie demo-websites volledig herschreven naar agency-niveau. Elk bestand is zelfs
 - ARIA: tablist/tab/tabpanel op behandeling-tabs, aria-expanded/aria-controls op FAQ en navigatie
 - Drie volledig visueel verschillende designs met eigen fontcombinaties en kleurwerelden
 
+### Batch 4 — 23 december 2026 (publieke showcases upgrade)
+
+Drie publieke voorbeeldpagina's opgewaardeerd naar agency-niveau (€2.500-klasse). Elk bestand is zelfstandig HTML met inline CSS en vanilla JS (geen externe dependencies behalve Google Fonts). Mobile-first, noindex/nofollow, WebStudio Groningen promobalk. Ontwerp gestuurd door ui-ux-pro-max design system search + unslop-regels.
+
+| Map | Naam | Type | Stijl |
+|-----|------|------|-------|
+| `voorbeelden/salon/` | Voorbeeld Salon Groningen | Schoonheidssalon | Warm editorial luxe — Playfair Display + Inter, full-bleed hero met gradient overlay, editorial asymmetrische split, interactieve behandeling-tabs (3 categorieën, role=tablist/tab/tabpanel, pijltjestoetsen), asymmetrische fotogrid, scroll-reveals |
+| `voorbeelden/garage/` | Voorbeeld Garage Groningen | Autogarage | Licht staalgrijs modern — Space Grotesk + Inter, asymmetrische hero (tekst + foto split), interactieve dienstenkiezer APK/Onderhoud/Reparatie/Banden (role=tablist, 7fr+5fr grid), verticale genummerde werkwijze met verbindingslijn, editorial fotomoment |
+| `voorbeelden/barbershop/` | Voorbeeld Barbershop Groningen | Barbershop | Klassiek-modern ambachtelijk — DM Serif Display + DM Sans, sterk typografisch contrast, full-bleed hero, asymmetrische editorial showcase, genummerde diensten, uitklapbare FAQ-accordion (4 vragen, aria-expanded/aria-controls), editorial detailband |
+
+#### Gemeenschappelijke kenmerken (voorbeelden)
+
+- Alle 4 lokale foto's per pagina ingezet met object-fit:cover, width/height, Nederlandse alt-teksten, loading=lazy (behalve hero)
+- Scroll-reveal als progressive enhancement (content standaard zichtbaar, JS voegt `js-reveal` klasse toe, IntersectionObserver met threshold 0, fallback na 2,5s; respecteert prefers-reduced-motion)
+- Skip-link naar hoofdinhoud, `<main id="main">` landmark
+- Sticky promobalk: "Voorbeeldwebsite door WebStudio Groningen" met teruglink naar /
+- Fictieve data: Voorbeeldstraat 12, 050 000 0000; "Openingstijden en afspraken: neem contact op"
+- Geen prijzen, e-mailadressen, reviews, KvK/btw, €-tekens of verzonnen claims
+- 4.5:1 contrastverhouding, :focus-visible, keyboard-navigatie, ARIA op alle interactieve elementen
+- Drie volledig visueel verschillende designs (geen generieke kaarten-met-icooncirkels)
+
 ### Pre-launch compliance (23 december 2026)
 
 1. **Privacy**: `/privacy/index.html` aangemaakt met privacyverklaring (geen tracking-cookies, Google Fonts melding, contactgegevens-gebruik, rechten). Link in footer van `index.html`.
