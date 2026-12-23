@@ -636,6 +636,23 @@ h1 { margin-top: 20px; }
   border-color: rgba(16, 185, 129, 0.3);
 }
 
+.bento-card-link {
+  text-decoration: none;
+  display: block;
+}
+
+.bento-link-label {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--emerald);
+  transition: color 0.15s ease;
+}
+.bento-card-link:hover .bento-link-label {
+  color: var(--white);
+}
+
 .bento-icon {
   width: 44px;
   height: 44px;
@@ -697,6 +714,80 @@ h1 { margin-top: 20px; }
   font-size: 14px;
   font-weight: 500;
   color: var(--text-on-dark-secondary);
+}
+
+.examples-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.example-card {
+  display: block;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.example-card:hover {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.example-preview {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.example-brand {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.example-salon {
+  background: #FAF7F4;
+  color: #2C2825;
+}
+.example-garage {
+  background: #1A1E2A;
+  color: #E8E6E3;
+}
+.example-barbershop {
+  background: #1C1917;
+  color: #F5F0EB;
+}
+
+.example-info {
+  padding: 20px 24px;
+}
+.example-info h3 {
+  font-weight: 500;
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+.example-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.example-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--emerald);
+}
+.example-card:hover .example-link {
+  color: var(--emerald-dark);
+}
+
+@media (min-width: 640px) {
+  .examples-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .example-preview { height: 180px; }
 }
 
 .pricing {
