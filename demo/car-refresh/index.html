@@ -5,185 +5,325 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Car Refresh — Auto Detailing Groningen</title>
-<meta name="description" content="Car Refresh: autopoetsbedrijf en car detailing in Groningen. Interieurreiniging, polijsten, lakverzorging en lakbescherming.">
+<meta name="description" content="Car Refresh: professionele car detailing in Groningen. Interieurreiniging, polijsten, lakverzorging en lakbescherming.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0e0e10;--card:#161618;--raised:#1e1e21;
-  --text:#ededed;--text-sec:#a1a1a6;--text-muted:#6e6e73;
-  --accent:#3b82f6;--accent-dark:#2563eb;--accent-glow:rgba(59,130,246,0.12);
-  --hairline:rgba(237,237,237,0.08);
-  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;
+  --bg:#0a0a0b;--card:#141416;--raised:#1c1c1f;
+  --text:#f0ece6;--text-sec:#9a958d;--text-muted:#5e5a54;
+  --hairline:rgba(240,236,230,0.07);
+  --wa:#25D366;--wa-hover:#1fbe5d;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
   --ease:cubic-bezier(0.22,1,0.36,1);
-  --font:"Geist",system-ui,sans-serif;
-  --mono:"Geist Mono",monospace;
+  --font:"Inter",system-ui,sans-serif;
+  --font-display:"Playfair Display",Georgia,serif;
 }
 html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
-/* Promo bar */
+html.js-reveal .reveal{opacity:0;transform:translateY(20px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
+html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
+
 .promo-bar{
-  background:#08080a;color:var(--text-sec);
-  font-size:13px;line-height:20px;
+  background:#060607;color:var(--text-sec);
+  font-size:13px;line-height:1.5;
   padding:10px 20px;text-align:center;
   border-bottom:1px solid var(--hairline);
 }
-.promo-bar a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.promo-bar a{color:var(--text);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .promo-bar a:hover{opacity:.8}
 
-/* Nav */
 nav{
   display:flex;align-items:center;justify-content:space-between;
   padding:16px 20px;
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,11,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--hairline);
-  position:sticky;top:0;z-index:10;
-  background:rgba(14,14,16,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
-.nav-logo{font-size:18px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
-.nav-logo span{color:var(--accent)}
+.nav-logo{
+  font-family:var(--font-display);font-size:20px;font-weight:600;
+  color:var(--text);letter-spacing:-0.02em;cursor:pointer;
+}
 .nav-cta{
   display:inline-flex;align-items:center;gap:8px;
-  background:var(--text);color:var(--bg);
+  background:var(--wa);color:#fff;
   font-size:14px;font-weight:500;line-height:1;
-  padding:12px 20px;border-radius:var(--radius-md);
-  text-decoration:none;
-  transition:opacity 180ms var(--ease);
+  padding:12px 20px;border-radius:var(--radius-md);cursor:pointer;
+  transition:background 180ms var(--ease);
 }
-.nav-cta:hover{opacity:.88}
+.nav-cta:hover{background:var(--wa-hover)}
+.nav-cta:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
 
-/* Hero */
 .hero{
-  padding:72px 20px 56px;
-  border-bottom:1px solid var(--hairline);
+  position:relative;min-height:100svh;
+  display:flex;align-items:flex-end;
+  padding:0 20px 64px;
+  overflow:hidden;
 }
-.hero-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:12px;color:var(--accent);
-  background:var(--accent-glow);border:1px solid rgba(59,130,246,0.2);
-  border-radius:20px;padding:6px 14px;margin-bottom:28px;
+.hero-bg{
+  position:absolute;inset:0;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,10,11,0.3) 0%,rgba(10,10,11,0.55) 40%,rgba(10,10,11,0.88) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;max-width:680px;
+}
+.hero-label{
+  font-size:12px;font-weight:500;color:var(--text-sec);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:20px;
 }
 .hero h1{
-  font-size:40px;line-height:1.06;font-weight:600;
-  letter-spacing:-0.025em;margin-bottom:16px;
-  max-width:600px;
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(36px,8vw,72px);line-height:1.02;font-weight:400;
+  letter-spacing:-0.03em;margin-bottom:20px;
+  color:var(--text);
 }
 .hero p{
-  font-size:17px;line-height:1.5;color:var(--text-sec);
-  max-width:520px;margin-bottom:36px;
+  font-size:17px;line-height:1.6;color:var(--text-sec);
+  max-width:480px;margin-bottom:36px;
 }
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn-wa{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:#25D366;color:#fff;
-  font-family:var(--font);font-size:16px;font-weight:500;line-height:1;
+  background:var(--wa);color:#fff;
+  font-size:16px;font-weight:500;line-height:1;
   padding:16px 28px;border-radius:var(--radius-md);
-  text-decoration:none;border:none;cursor:pointer;
-  min-height:48px;
+  min-height:48px;cursor:pointer;
   transition:background 180ms var(--ease),transform 120ms var(--ease);
 }
-.btn-wa:hover{background:#1fbe5d}
+.btn-wa:hover{background:var(--wa-hover)}
 .btn-wa:active{transform:scale(0.98)}
+.btn-wa:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
 .btn-outline{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:transparent;color:var(--text);
-  font-family:var(--font);font-size:16px;font-weight:500;line-height:1;
+  font-size:16px;font-weight:500;line-height:1;
   padding:16px 28px;border-radius:var(--radius-md);
-  text-decoration:none;border:1px solid var(--hairline);
-  min-height:48px;
+  border:1px solid rgba(240,236,230,0.16);
+  min-height:48px;cursor:pointer;
   transition:background 180ms var(--ease),border-color 180ms var(--ease),transform 120ms var(--ease);
 }
-.btn-outline:hover{background:var(--raised);border-color:rgba(237,237,237,0.14)}
+.btn-outline:hover{background:var(--raised);border-color:rgba(240,236,230,0.24)}
 .btn-outline:active{transform:scale(0.98)}
+.btn-outline:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
-/* Sections */
-section{padding:56px 20px}
+.section{padding:80px 20px}
+.section-inner{max-width:1120px;margin:0 auto}
 .section-label{
-  font-family:var(--mono);font-size:12px;
-  color:var(--accent);letter-spacing:0.04em;
-  text-transform:uppercase;margin-bottom:8px;
+  font-size:12px;font-weight:500;color:var(--text-muted);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:12px;
 }
-.section-title{font-size:28px;font-weight:600;line-height:1.12;letter-spacing:-0.02em;margin-bottom:12px}
-.section-sub{font-size:15px;color:var(--text-sec);max-width:520px;margin-bottom:36px}
-
-/* Services */
-.services-grid{display:grid;gap:12px}
-.svc-card{
-  background:var(--card);border:1px solid var(--hairline);
-  border-radius:var(--radius-lg);padding:24px;
-  transition:border-color 180ms var(--ease);
+.section-title{
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(28px,5vw,48px);line-height:1.08;font-weight:400;
+  letter-spacing:-0.02em;margin-bottom:16px;
 }
-.svc-card:hover{border-color:rgba(237,237,237,0.14)}
-.svc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.svc-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
-.svc-card h3{font-size:16px;font-weight:500}
-.svc-card p{font-size:14px;color:var(--text-sec);line-height:1.5}
+.section-sub{
+  font-size:16px;line-height:1.6;color:var(--text-sec);
+  max-width:520px;margin-bottom:48px;
+}
 
-/* Process */
-.process{
-  display:grid;gap:16px;
+.treatments{background:var(--card);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.tab-nav{
+  display:flex;gap:0;overflow-x:auto;
+  border-bottom:1px solid var(--hairline);
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;padding:16px 24px;
+  font-size:14px;font-weight:500;color:var(--text-muted);
+  background:transparent;cursor:pointer;
+  position:relative;
+  transition:color 200ms var(--ease);
+  white-space:nowrap;
+}
+.tab-btn::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--text);
+  transform:scaleX(0);transition:transform 300ms var(--ease);
+}
+.tab-btn:hover{color:var(--text-sec)}
+.tab-btn.active{color:var(--text)}
+.tab-btn.active::after{transform:scaleX(1)}
+.tab-btn:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+
+.tab-panel{display:none;padding:48px 20px}
+.tab-panel.active{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+.tab-visual{
+  border-radius:var(--radius-lg);overflow:hidden;
+  aspect-ratio:4/3;
+}
+.tab-visual img{width:100%;height:100%;object-fit:cover}
+.tab-info h3{
+  font-family:var(--font-display);font-style:italic;
+  font-size:28px;line-height:1.12;font-weight:400;
+  margin-bottom:12px;
+}
+.tab-info p{font-size:15px;color:var(--text-sec);line-height:1.6;margin-bottom:28px}
+.tab-info .btn-wa{font-size:14px;padding:14px 24px}
+
+.showcase{overflow:hidden}
+.showcase-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:4px;
+}
+.showcase-item{
+  position:relative;overflow:hidden;
+  border-radius:var(--radius-sm);
+}
+.showcase-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 600ms var(--ease);
+}
+.showcase-item:hover img{transform:scale(1.03)}
+.showcase-item.tall{aspect-ratio:3/4}
+.showcase-item.wide{aspect-ratio:16/9}
+.showcase-item.square{aspect-ratio:1/1}
+.showcase-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px;
+  background:linear-gradient(0deg,rgba(10,10,11,0.8) 0%,transparent 100%);
+  font-size:13px;color:var(--text-sec);
+}
+
+.werkwijze-grid{
+  display:grid;grid-template-columns:1fr;gap:0;
   counter-reset:step;
 }
-.step{
-  display:flex;gap:16px;align-items:flex-start;
+.werkwijze-step{
+  display:grid;grid-template-columns:60px 1fr;gap:0;
   counter-increment:step;
+  padding:32px 0;
+  border-bottom:1px solid var(--hairline);
 }
+.werkwijze-step:last-child{border-bottom:none}
 .step-num{
-  flex-shrink:0;width:36px;height:36px;
-  border-radius:var(--radius-sm);
-  background:var(--card);border:1px solid var(--hairline);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text-sec);
+  font-family:var(--font-display);font-style:italic;
+  font-size:36px;line-height:1;font-weight:400;
+  color:var(--text-muted);
+  padding-top:4px;
 }
-.step h3{font-size:15px;font-weight:500;margin-bottom:4px}
-.step p{font-size:14px;color:var(--text-sec);line-height:1.5}
+.werkwijze-step h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.werkwijze-step p{font-size:14px;color:var(--text-sec);line-height:1.6}
 
-/* Contact */
-.contact{background:var(--card);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
-.contact-grid{display:grid;gap:20px;margin-bottom:32px}
-.contact-block h3{font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:6px;font-family:var(--mono)}
-.contact-block p,.contact-block a{font-size:15px;color:var(--text);text-decoration:none;line-height:1.5}
-.contact-block a:hover{text-decoration:underline;text-underline-offset:2px}
+.contact{background:var(--card);border-top:1px solid var(--hairline)}
+.contact-grid{
+  display:grid;grid-template-columns:1fr;gap:32px;
+  margin-bottom:40px;
+}
+.contact-block{}
+.contact-block-label{
+  font-size:12px;font-weight:500;color:var(--text-muted);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.contact-block p,.contact-block a{font-size:16px;color:var(--text);line-height:1.6}
+.contact-block a{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.contact-block a:hover{color:var(--text-sec)}
 .contact-cta{display:flex;flex-wrap:wrap;gap:12px}
+.contact-note{
+  font-size:14px;color:var(--text-muted);margin-top:32px;
+}
 
-/* Map */
-.map-link{
+.map-block{
   display:block;background:var(--card);border:1px solid var(--hairline);
-  border-radius:var(--radius-lg);padding:24px;text-align:center;
-  text-decoration:none;color:var(--text-sec);font-size:14px;
-  transition:border-color 180ms var(--ease);
+  border-radius:var(--radius-lg);padding:28px;text-align:center;
+  color:var(--text-sec);font-size:14px;cursor:pointer;
+  transition:border-color 200ms var(--ease);
+  max-width:1120px;margin:0 auto;
 }
-.map-link:hover{border-color:rgba(237,237,237,0.14)}
-.map-link svg{display:block;margin:0 auto 8px;color:var(--text-muted)}
+.map-block:hover{border-color:rgba(240,236,230,0.16)}
+.map-block svg{display:block;margin:0 auto 10px;color:var(--text-muted)}
 
-/* Footer */
 footer{
-  padding:32px 20px;text-align:center;
+  padding:40px 20px;text-align:center;
   font-size:13px;color:var(--text-muted);line-height:1.6;
+  border-top:1px solid var(--hairline);
 }
 
-/* Responsive */
+.mobile-bar{
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  z-index:200;
+  background:rgba(10,10,11,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--hairline);
+  padding:12px 16px;gap:10px;
+}
+.mobile-bar a{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:500;line-height:1;
+  padding:14px 16px;border-radius:var(--radius-md);
+  min-height:48px;cursor:pointer;
+  transition:background 180ms var(--ease);
+}
+.mobile-bar .mb-call{
+  background:var(--raised);color:var(--text);
+  border:1px solid rgba(240,236,230,0.1);
+}
+.mobile-bar .mb-call:hover{background:#242428}
+.mobile-bar .mb-wa{background:var(--wa);color:#fff}
+.mobile-bar .mb-wa:hover{background:var(--wa-hover)}
+
 @media(min-width:600px){
-  .hero{padding:88px 32px 72px}
-  .hero h1{font-size:52px}
-  section{padding:72px 32px}
-  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:0 32px 80px}
+  .section{padding:96px 32px}
+  .tab-panel{padding:48px 32px}
+  .tab-panel.active{grid-template-columns:7fr 5fr}
+  .showcase-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .werkwijze-grid{grid-template-columns:repeat(2,1fr);gap:0 48px}
+  .werkwijze-step{border-bottom:1px solid var(--hairline)}
   .contact-grid{grid-template-columns:1fr 1fr}
-  .contact-cta{flex-direction:row}
 }
 @media(min-width:900px){
-  .hero{padding:104px 48px 88px}
-  .hero h1{font-size:60px}
-  section{padding:88px 48px}
-  .section-title{font-size:36px}
-  .services-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .hero{padding:0 48px 96px}
+  .section{padding:112px 48px}
+  .tab-panel{padding:56px 48px}
+  .tab-info h3{font-size:36px}
+  .showcase-grid{
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto auto;
+  }
+  .showcase-item{aspect-ratio:auto}
+  .showcase-item:nth-child(1){grid-column:1/8;grid-row:1/2;aspect-ratio:16/10}
+  .showcase-item:nth-child(2){grid-column:8/13;grid-row:1/2;aspect-ratio:3/4}
+  .showcase-item:nth-child(3){grid-column:1/5;grid-row:2/3;aspect-ratio:1/1}
+  .showcase-item:nth-child(4){grid-column:5/9;grid-row:2/3;aspect-ratio:4/3}
+  .showcase-item:nth-child(5){grid-column:9/13;grid-row:2/3;aspect-ratio:4/3}
 }
 @media(min-width:1200px){
-  .hero,.contact,section,footer,.promo-bar{
-    max-width:1200px;margin-left:auto;margin-right:auto;
-  }
+  .hero{padding:0 64px 112px}
+  .section{padding:128px 64px}
+  .tab-panel{padding:64px}
+}
+@media(min-width:769px){
+  .mobile-bar{display:none}
+}
+@media(max-width:768px){
+  footer{padding-bottom:88px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html.js-reveal .reveal{opacity:1;transform:none;transition:none}
+  .showcase-item img{transition:none}
+  .tab-btn::after{transition:none}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -194,7 +334,7 @@ footer{
 </div>
 
 <nav>
-  <a href="#" class="nav-logo">Car <span>Refresh</span></a>
+  <a href="#" class="nav-logo">Car Refresh</a>
   <a href="https://wa.me/31640484562" class="nav-cta" aria-label="WhatsApp Car Refresh voor een offerte">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     Offerte
@@ -202,131 +342,246 @@ footer{
 </nav>
 
 <section class="hero">
-  <div class="hero-tag">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    Car detailing Groningen
+  <div class="hero-bg">
+    <img src="./img/hero-sedan-nacht.jpg" alt="Donkere sedan met glanzende lak onder nachtverlichting" width="1920" height="1080">
   </div>
-  <h1>Jouw auto verdient het beste</h1>
-  <p>Car Refresh in Groningen. Professionele interieurreiniging, polijsten, lakverzorging en lakbescherming. Resultaat dat je ziet en voelt.</p>
-  <div class="hero-actions">
-    <a href="https://wa.me/31640484562" class="btn-wa" aria-label="WhatsApp Car Refresh">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      WhatsApp voor offerte
-    </a>
-    <a href="tel:+31640484562" class="btn-outline" aria-label="Bel 06 40 48 45 62">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Bel 06 40 48 45 62
-    </a>
-  </div>
-</section>
-
-<section>
-  <span class="section-label">Diensten</span>
-  <h2 class="section-title">Professionele car detailing</h2>
-  <p class="section-sub">Van een grondige interieurreiniging tot complete lakbescherming. Elk detail telt.</p>
-  <div class="services-grid">
-    <div class="svc-card">
-      <div class="svc-top">
-        <div class="svc-dot"></div>
-        <h3>Interieurreiniging</h3>
-      </div>
-      <p>Dieptereiniging van stoelen, dashboard, deurpanelen en kofferbak. Vlekken en geuren worden grondig verwijderd.</p>
-    </div>
-    <div class="svc-card">
-      <div class="svc-top">
-        <div class="svc-dot"></div>
-        <h3>Exterieurwas</h3>
-      </div>
-      <p>Handmatige wasbeurt met aandacht voor velgen, banden, ramen en rubber. Geen wasstraat, maar precisiewerk.</p>
-    </div>
-    <div class="svc-card">
-      <div class="svc-top">
-        <div class="svc-dot"></div>
-        <h3>Polijsten</h3>
-      </div>
-      <p>Verwijdering van krassen, swirls en oxidatie. De lak krijgt zijn oorspronkelijke glans terug.</p>
-    </div>
-    <div class="svc-card">
-      <div class="svc-top">
-        <div class="svc-dot"></div>
-        <h3>Lakbescherming</h3>
-      </div>
-      <p>Bescherming met coating of wax voor langdurig resultaat. Vuil en water pakt minder snel aan.</p>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">Car detailing Groningen</span>
+    <h1>Elk detail verdient aandacht</h1>
+    <p>Professionele interieurreiniging, polijsten, lakverzorging en lakbescherming. Resultaat dat je ziet en voelt.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/31640484562" class="btn-wa" aria-label="Stuur een WhatsApp-bericht aan Car Refresh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp voor offerte
+      </a>
+      <a href="tel:+31640484562" class="btn-outline" aria-label="Bel Car Refresh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Bel 06 40 48 45 62
+      </a>
     </div>
   </div>
 </section>
 
-<section>
-  <span class="section-label">Werkwijze</span>
-  <h2 class="section-title">Hoe het werkt</h2>
-  <p class="section-sub">Bel of app voor openingstijden &amp; afspraken</p>
-  <div class="process">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div>
-        <h3>Neem contact op</h3>
-        <p>Stuur een WhatsApp-bericht of bel. Beschrijf kort wat je auto nodig heeft.</p>
-      </div>
+<section class="section treatments" id="behandelingen">
+  <div class="section-inner reveal">
+    <span class="section-label">Behandelingen</span>
+    <h2 class="section-title">Wat heeft jouw auto nodig?</h2>
+    <p class="section-sub">Kies een behandeling en ontdek wat wij voor jouw auto kunnen betekenen.</p>
+  </div>
+  <div class="tab-nav" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-interieur" id="tab-interieur">Interieurreiniging</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-polijsten" id="tab-polijsten">Polijsten</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lakverzorging" id="tab-lakverzorging">Lakverzorging</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lakbescherming" id="tab-lakbescherming">Lakbescherming</button>
+  </div>
+  <div class="tab-panel active" role="tabpanel" id="panel-interieur" aria-labelledby="tab-interieur">
+    <div class="tab-visual">
+      <img src="./img/interieur.jpg" alt="Professionele interieurreiniging van een auto" width="800" height="600">
     </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div>
-        <h3>Offerte op maat</h3>
-        <p>Je ontvangt een vrijblijvende offerte, afgestemd op jouw auto en wensen.</p>
-      </div>
+    <div class="tab-info">
+      <h3>Interieurreiniging</h3>
+      <p>Dieptereiniging van stoelen, dashboard, deurpanelen en kofferbak. Vlekken, geuren en dagelijks vuil worden grondig verwijderd. Jouw interieur voelt weer als nieuw.</p>
+      <a href="https://wa.me/31640484562?text=Hoi%2C%20ik%20heb%20interesse%20in%20interieurreiniging" class="btn-wa" aria-label="Vraag een offerte aan voor interieurreiniging via WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Vraag een offerte aan
+      </a>
     </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div>
-        <h3>Breng je auto langs</h3>
-        <p>Op de afgesproken dag breng je je auto naar ons adres in Groningen.</p>
-      </div>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-polijsten" aria-labelledby="tab-polijsten">
+    <div class="tab-visual">
+      <img src="./img/polijsten.jpg" alt="Machinaal polijsten van autolak voor een diep glanzend resultaat" width="800" height="600" loading="lazy">
     </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <div>
-        <h3>Resultaat</h3>
-        <p>Je auto wordt opgehaald in topconditie. Schoon, beschermd en als nieuw.</p>
+    <div class="tab-info">
+      <h3>Polijsten</h3>
+      <p>Verwijdering van krassen, swirls en oxidatie met professionele polijstmachines. De lak krijgt zijn oorspronkelijke diepte en glans terug.</p>
+      <a href="https://wa.me/31640484562?text=Hoi%2C%20ik%20heb%20interesse%20in%20polijsten" class="btn-wa" aria-label="Vraag een offerte aan voor polijsten via WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Vraag een offerte aan
+      </a>
+    </div>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-lakverzorging" aria-labelledby="tab-lakverzorging">
+    <div class="tab-visual">
+      <img src="./img/foam-wash.jpg" alt="Foam wash als eerste stap van professionele lakverzorging" width="800" height="600" loading="lazy">
+    </div>
+    <div class="tab-info">
+      <h3>Lakverzorging</h3>
+      <p>Van foam wash tot kleibehandeling en ontvetting. De lak wordt schoon, glad en voorbereid op bescherming of polijstwerk.</p>
+      <a href="https://wa.me/31640484562?text=Hoi%2C%20ik%20heb%20interesse%20in%20lakverzorging" class="btn-wa" aria-label="Vraag een offerte aan voor lakverzorging via WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Vraag een offerte aan
+      </a>
+    </div>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-lakbescherming" aria-labelledby="tab-lakbescherming">
+    <div class="tab-visual">
+      <img src="./img/detail-motorkap.jpg" alt="Detailwerk op de motorkap met beschermende coating" width="800" height="600" loading="lazy">
+    </div>
+    <div class="tab-info">
+      <h3>Lakbescherming</h3>
+      <p>Bescherming met keramische coating of wax voor langdurig resultaat. Vuil, water en UV-straling pakken minder snel aan.</p>
+      <a href="https://wa.me/31640484562?text=Hoi%2C%20ik%20heb%20interesse%20in%20lakbescherming" class="btn-wa" aria-label="Vraag een offerte aan voor lakbescherming via WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Vraag een offerte aan
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section showcase">
+  <div class="section-inner reveal">
+    <span class="section-label">Het werk</span>
+    <h2 class="section-title">Resultaat in beeld</h2>
+  </div>
+  <div class="showcase-grid reveal" style="max-width:1120px;margin:0 auto">
+    <div class="showcase-item">
+      <img src="./img/polijsten.jpg" alt="Polijsten van autolak met professionele machine" width="800" height="500" loading="lazy">
+      <div class="showcase-caption">Polijsten</div>
+    </div>
+    <div class="showcase-item">
+      <img src="./img/interieur.jpg" alt="Schoon auto-interieur na professionele reiniging" width="500" height="667" loading="lazy">
+      <div class="showcase-caption">Interieurreiniging</div>
+    </div>
+    <div class="showcase-item">
+      <img src="./img/detail-motorkap.jpg" alt="Detailwerk op de motorkap" width="600" height="600" loading="lazy">
+      <div class="showcase-caption">Detailwerk</div>
+    </div>
+    <div class="showcase-item">
+      <img src="./img/foam-wash.jpg" alt="Foam wash op een auto in de werkplaats" width="800" height="450" loading="lazy">
+      <div class="showcase-caption">Foam wash</div>
+    </div>
+    <div class="showcase-item">
+      <img src="./img/hero-sedan-nacht.jpg" alt="Donkere sedan met glanzende lak onder nachtverlichting" width="1920" height="1080" loading="lazy">
+      <div class="showcase-caption">Nachtglans</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Werkwijze</span>
+      <h2 class="section-title">Van contact tot resultaat</h2>
+      <p class="section-sub">Bel of app voor openingstijden &amp; afspraken</p>
+    </div>
+    <div class="werkwijze-grid">
+      <div class="werkwijze-step reveal">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Neem contact op</h3>
+          <p>Stuur een WhatsApp-bericht of bel. Beschrijf kort wat je auto nodig heeft.</p>
+        </div>
+      </div>
+      <div class="werkwijze-step reveal">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Offerte op maat</h3>
+          <p>Je ontvangt een vrijblijvende offerte, afgestemd op jouw auto en wensen.</p>
+        </div>
+      </div>
+      <div class="werkwijze-step reveal">
+        <div class="step-num">03</div>
+        <div>
+          <h3>De behandeling</h3>
+          <p>Op de afgesproken dag breng je je auto langs. Wij gaan aan de slag met de juiste technieken en producten.</p>
+        </div>
+      </div>
+      <div class="werkwijze-step reveal">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Resultaat</h3>
+          <p>Je auto is klaar: schoon, beschermd en als nieuw. Je ziet en voelt het verschil.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <span class="section-label">Contact</span>
-  <h2 class="section-title">Vraag een offerte aan</h2>
-  <div class="contact-grid">
-    <div class="contact-block">
-      <h3>Adres</h3>
-      <p><a href="https://www.google.com/maps/search/Antillenstraat+7F+9714+JT+Groningen" target="_blank" rel="noopener">Antillenstraat 7F, 9714 JT Groningen</a></p>
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Vraag een offerte aan</h2>
     </div>
-    <div class="contact-block">
-      <h3>Telefoon</h3>
-      <p><a href="tel:+31640484562">06 40 48 45 62</a></p>
+    <div class="contact-grid reveal">
+      <div class="contact-block">
+        <div class="contact-block-label">Adres</div>
+        <p><a href="https://www.google.com/maps/search/Antillenstraat+7F+9714+JT+Groningen" target="_blank" rel="noopener">Antillenstraat 7F<br>9714 JT Groningen</a></p>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Telefoon</div>
+        <p><a href="tel:+31640484562">06 40 48 45 62</a></p>
+      </div>
     </div>
-  </div>
-  <div class="contact-cta">
-    <a href="https://wa.me/31640484562" class="btn-wa" aria-label="WhatsApp Car Refresh">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      WhatsApp voor offerte
-    </a>
-    <a href="tel:+31640484562" class="btn-outline" aria-label="Bel 06 40 48 45 62">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      Bel 06 40 48 45 62
-    </a>
+    <div class="contact-cta reveal">
+      <a href="https://wa.me/31640484562" class="btn-wa" aria-label="WhatsApp Car Refresh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp voor offerte
+      </a>
+      <a href="tel:+31640484562" class="btn-outline" aria-label="Bel Car Refresh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Bel 06 40 48 45 62
+      </a>
+    </div>
+    <p class="contact-note reveal">Bel of app voor openingstijden &amp; afspraken</p>
   </div>
 </section>
 
-<section>
-  <a href="https://www.google.com/maps/search/Antillenstraat+7F+9714+JT+Groningen" target="_blank" rel="noopener" class="map-link" aria-label="Route naar Car Refresh">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-    Bekijk de route naar Antillenstraat 7F, Groningen
-  </a>
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+    <a href="https://www.google.com/maps/search/Antillenstraat+7F+9714+JT+Groningen" target="_blank" rel="noopener" class="map-block reveal" aria-label="Route naar Car Refresh">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Bekijk de route naar Antillenstraat 7F, Groningen
+    </a>
+  </div>
 </section>
 
 <footer>
   Car Refresh — Antillenstraat 7F, 9714 JT Groningen
 </footer>
 
+<div class="mobile-bar" aria-label="Contactopties">
+  <a href="tel:+31640484562" class="mb-call" aria-label="Bel Car Refresh">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Bellen
+  </a>
+  <a href="https://wa.me/31640484562" class="mb-wa" aria-label="WhatsApp Car Refresh">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  var panels=document.querySelectorAll('.tab-panel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false')});
+      panels.forEach(function(p){p.classList.remove('active')});
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      var target=document.getElementById(tab.getAttribute('aria-controls'));
+      if(target)target.classList.add('active');
+    });
+  });
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var els=document.querySelectorAll('.reveal');
+  var show=function(el){el.classList.add('visible')};
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){show(e.target);observer.unobserve(e.target)}
+    });
+  },{threshold:0,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.bottom<=0||r.top<window.innerHeight){show(el)}else{observer.observe(el)}
+  });
+  setTimeout(function(){els.forEach(function(el){show(el)})},2500);
+})();
+</script>
 </body>
 </html>
