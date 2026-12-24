@@ -53,3 +53,12 @@ Drie publieke voorbeeldpagina's opgewaardeerd naar agency-niveau (€2.500-klass
 4. **Rechten**: Alleen lokale afbeeldingen (logo.jpg, favicon.svg, demo/*/img/*.jpg) en Google Fonts. Geen externe afbeeldingen.
 5. **Claims**: index.html: €350 eenmalig + €35/mnd optioneel (echt). Demo's: geen prijzen, geen verzonnen gegevens.
 6. **Contact**: index.html toont 06 4469 1038, wa.me/31644691038, webstudiogroningen@outlook.com, "Groningen & omgeving", en hoe het werkt (gratis demo → akkoord → €350 eenmalig, €35/mnd optioneel).
+
+## Aanvraagformulier `/aanvraag/` (24 december 2026)
+
+Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.js`. Staat op noindex en wordt nergens op de site gelinkt: deel de link https://webstudiogroningen.pages.dev/aanvraag/ zelf.
+
+- Geen backend, opslag, cookies of tracking. De ingevulde tekst gaat naar de WhatsApp- of mail-app van de klant (`wa.me/31644691038`, `mailto:webstudiogroningen@outlook.com`), of naar het klembord.
+- Verplicht: bedrijfsnaam en naam (ook bij "Kopieer overzicht").
+- Lange berichten (WhatsApp-URL > 4000, mailto > 1800 tekens) worden gekopieerd; de app opent met een korte tekst.
+- Prijzen staan vast in de HTML: €350 eenmalig en €35/mnd (homepage zegt "vanaf €350"). Bij een prijswijziging beide aanpassen.
