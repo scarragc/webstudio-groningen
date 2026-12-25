@@ -114,3 +114,18 @@ Gebouwd op de patronen van de Scrolltide AI Studio-skill, in plain HTML/CSS/JS (
 - Homepage-previews opnieuw gemaakt (zelfde formaten).
 - Nog open (niet in de repo vastgelegd): herkomst en gebruiksrechten van de foto's, en voorwaarden voor opzeggen/terugbetalen van de optionele €35 per maand.
 - Cloudflare Pages moet nog apart gedeployed worden (zie Deploy hierboven).
+
+## Drie voor-en-na-demo's (25 december 2026)
+
+| Map | Bedrijf | Stijl |
+|-----|---------|-------|
+| `demo/dakdekkersbedrijf-metus/` | Dakdekkersbedrijf Metus | Leisteen en koper, dakopbouw in lagen (SVG), Barlow |
+| `demo/schildersbedrijf-groningen/` | Schildersbedrijf Groningen v.o.f. | Licht, kobalt/koraal/oker, huis dat geschilderd wordt met kleurkiezer, Bricolage Grotesque + Figtree |
+| `demo/korving-houtbewerking/` | Korving Houtbewerking | Crème en hout, tekening die zich opbouwt, CNC-freesroute, Newsreader + Manrope |
+
+- Elke pagina is een `index.html` met inline CSS/JS. Geen externe bestanden, cookies of trackers; noindex.
+- Fonts staan lokaal in `fonts/` (SIL OFL 1.1, via de `@fontsource`-npm-pakketten, licentie per font erbij). Illustraties zijn eigen SVG/CSS.
+- Formulieren versturen niets: ze openen een mailto- of (alleen bij het schildersbedrijf) WhatsApp-bericht.
+- Header, demobalk, reveals, FAQ en formulierscript zijn in de drie bestanden gelijk opgezet: wijzigingen overal doorvoeren.
+- Bedrijfsgegevens en diensten komen uit de opdracht. Vóór publiek gebruik door het bedrijf zelf laten bevestigen.
+- Cloudflare Pages moet apart gedeployed worden (zie Deploy hierboven).
