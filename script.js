@@ -1,69 +1,158 @@
 (function () {
+  var root = document.documentElement;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var each = function (selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); };
+
+  /* header en mobiel menu */
   var navbar = document.getElementById('navbar');
   var toggle = document.getElementById('navToggle');
   var links = document.getElementById('navLinks');
-  var copyBtn = document.getElementById('copyEmail');
+  navbar.classList.add('js-nav');
+
+  function setMenu(open) {
+    toggle.classList.toggle('active', open);
+    links.classList.toggle('active', open);
+    navbar.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  }
+  toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+  });
+
+  /* e-mailadres kopiëren */
   var feedback = document.getElementById('copyFeedback');
-
-  window.addEventListener('scroll', function () {
-    navbar.classList.toggle('navbar-scrolled', window.scrollY > 10);
-  });
-
-  toggle.addEventListener('click', function () {
-    var isOpen = toggle.classList.toggle('active');
-    links.classList.toggle('active');
-    toggle.setAttribute('aria-label', isOpen ? 'Menu sluiten' : 'Menu openen');
-    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  links.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      toggle.classList.remove('active');
-      links.classList.remove('active');
-      toggle.setAttribute('aria-label', 'Menu openen');
-    });
-  });
-
-  copyBtn.addEventListener('click', function () {
+  var timer;
+  function say(text) {
+    feedback.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(function () { feedback.textContent = ''; }, 2500);
+  }
+  var copyButton = document.getElementById('copyEmail');
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', function () {
     var email = 'webstudiogroningen@outlook.com';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(showCopyFeedback, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-    function fallbackCopy() {
+    function fallback() {
       var input = document.createElement('input');
       input.value = email;
       input.style.position = 'fixed';
       input.style.opacity = '0';
       document.body.appendChild(input);
       input.select();
-      document.execCommand('copy');
+      var ok = document.execCommand('copy');
       document.body.removeChild(input);
-      showCopyFeedback();
+      say(ok ? 'E-mailadres gekopieerd' : 'Kopiëren lukte niet, selecteer het adres hierboven');
     }
-    function showCopyFeedback() {
-      feedback.textContent = 'E-mailadres gekopieerd';
-      feedback.classList.add('show');
-      setTimeout(function () { feedback.classList.remove('show'); }, 2500);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { say('E-mailadres gekopieerd'); }, fallback);
+    } else {
+      fallback();
     }
   });
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('js-reveal');
-  var els = document.querySelectorAll('.reveal');
-  var show = function(el) { el.classList.add('visible'); };
+  /* voorbeeld-tabs in de hero */
+  var tablist = document.querySelector('[role="tablist"]');
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+  tablist.hidden = false;
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-active', on);
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      var target = tabs[(next + tabs.length) % tabs.length];
+      select(target);
+      target.focus();
+    });
+  });
+
+  /* FAQ: zonder JS staat alles open */
+  each('.faq-q', function (button) {
+    function set(open) {
+      button.setAttribute('aria-expanded', String(open));
+      button.closest('.faq-item').classList.toggle('is-closed', !open);
+    }
+    set(false);
+    button.addEventListener('click', function () { set(button.getAttribute('aria-expanded') !== 'true'); });
+  });
+
+  /* cursor-spotlight en lichte parallax, alleen met een muis */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    each('.spot', function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    if (!reduced) {
+      var hero = document.getElementById('hero');
+      var showcase = document.getElementById('showcase');
+      var move = function (x, y) {
+        showcase.style.setProperty('--px', x);
+        showcase.style.setProperty('--py', y);
+      };
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        move(((e.clientX - r.left) / r.width - 0.5).toFixed(3), ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      hero.addEventListener('pointerleave', function () { move(0, 0); });
+    }
+  }
+
+  /* header-achtergrond en voortgangslijn van de tijdlijn */
+  var timeline = document.getElementById('timeline');
+  var steps = timeline.querySelectorAll('.step');
+  var animate = !reduced && 'IntersectionObserver' in window;
+  var queued = false;
+  var reached = 0;
+
+  function update() {
+    queued = false;
+    navbar.classList.toggle('navbar-scrolled', window.scrollY > 10);
+    if (!animate) return;
+    var r = timeline.getBoundingClientRect();
+    var wide = window.matchMedia('(min-width: 900px)').matches;
+    var distance = wide ? window.innerHeight * 0.4 : r.height;
+    var p = Math.max(0, Math.min(1, (window.innerHeight * 0.8 - r.top) / distance));
+    reached = Math.max(reached, p);
+    timeline.style.setProperty('--progress', reached.toFixed(3));
+    Array.prototype.forEach.call(steps, function (step, i) {
+      step.classList.toggle('is-on', reached > 0 && reached >= i / (steps.length - 1) - 0.02);
+    });
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+
+  if (!animate) {
+    Array.prototype.forEach.call(steps, function (step) { step.classList.add('is-on'); });
+    update();
+    return;
+  }
+
+  /* scroll-reveals */
+  root.classList.add('js');
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        show(entry.target);
+      if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+        entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
-  els.forEach(function (el) {
-    var r = el.getBoundingClientRect();
-    if (r.bottom <= 0 || r.top < window.innerHeight) { show(el); } else { observer.observe(el); }
-  });
-  setTimeout(function () { els.forEach(function (el) { show(el); }); }, 2500);
+  }, { rootMargin: '0px 0px -8% 0px' });
+  each('.reveal', function (el) { observer.observe(el); });
+  update();
 })();
