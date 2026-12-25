@@ -56,9 +56,26 @@ Drie publieke voorbeeldpagina's opgewaardeerd naar agency-niveau (€2.500-klass
 
 ## Aanvraagformulier `/aanvraag/` (24 december 2026)
 
-Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.js`. Staat op noindex en wordt nergens op de site gelinkt: deel de link https://webstudiogroningen.pages.dev/aanvraag/ zelf.
+Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.js`. Staat op noindex. Sinds de homepage-upgrade linken de knoppen ‘Gratis demo aanvragen’ op de homepage ernaartoe.
 
 - Geen backend, opslag, cookies of tracking. De ingevulde tekst gaat naar de WhatsApp- of mail-app van de klant (`wa.me/31644691038`, `mailto:webstudiogroningen@outlook.com`), of naar het klembord.
 - Verplicht: bedrijfsnaam en naam (ook bij "Kopieer overzicht").
 - Lange berichten (WhatsApp-URL > 4000, mailto > 1800 tekens) worden gekopieerd; de app opent met een korte tekst.
-- Prijzen staan vast in de HTML: €350 eenmalig en €35/mnd (homepage zegt "vanaf €350"). Bij een prijswijziging beide aanpassen.
+- Prijzen staan vast in de HTML: €350 eenmalig en €35/mnd, gelijk aan de homepage. Bij een prijswijziging beide aanpassen.
+
+## Homepage-upgrade (25 december 2026)
+
+- Bestanden: `index.html`, `style.css`, `script.js`, `assets/homepage-previews/`.
+- Navy hero met browser/telefoon-preview (tabs), tijdlijn in 4 stappen, nieuwe voorbeeldkaarten, prijskaarten en FAQ. Werkt zonder JS en met reduced motion.
+- Prijs staat nu als "€350 eenmalig" (was "vanaf €350").
+- De previews zijn eigen screenshots van `/voorbeelden/*` (zonder de promobalk). Na wijzigingen daar opnieuw maken.
+- FAQ-antwoorden en prijzen staan vast in `index.html`.
+
+### Deploy
+
+- GitHub Pages deployt automatisch na een push naar `main`.
+- **Cloudflare Pages (webstudiogroningen.pages.dev) deployt niet automatisch.** Upload de sitebestanden handmatig (Cloudflare-dashboard, of `wrangler pages deploy` na `wrangler login`), zonder `.git` en `*.md`.
+
+### Openstaand
+
+- Op de drie voorbeeldpagina's is de tekst in de knop rechtsboven in de header slecht leesbaar (grijs op gekleurde achtergrond). Niet aangepast, viel buiten de opdracht.
