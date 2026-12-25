@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('sc');setTimeout(function(){if(!d.classList.contains('sc-ok'))d.classList.remove('sc')},2500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -77,35 +78,50 @@
     </div>
   </section>
 
-  <section class="section" id="hoe-het-werkt">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="kicker">Ons proces</p>
-        <h2>Hoe het werkt</h2>
-        <p>Vier stappen, en u zit pas ergens aan vast als u tevreden bent.</p>
-      </div>
-      <ol class="timeline" id="timeline">
-        <li class="step reveal" style="--i:0">
+  <section class="section build" id="hoe-het-werkt" aria-labelledby="h-proces">
+    <div class="build-pin">
+      <div class="container build-grid">
+        <div class="section-header">
+          <p class="kicker">Ons proces</p>
+          <h2 id="h-proces">Hoe het werkt</h2>
+          <p>Vier stappen, en u zit pas ergens aan vast als u tevreden bent.</p>
+        </div>
+        <ol class="timeline" id="timeline">
+        <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <h3>Gratis demo aanvragen</h3>
           <p>U vraagt een demo aan en wij maken een voorbeeldwebsite speciaal voor uw bedrijf. Gratis en vrijblijvend.</p>
         </li>
-        <li class="step reveal" style="--i:1">
+        <li class="step">
           <span class="step-num" aria-hidden="true">2</span>
           <h3>Demo bekijken</h3>
           <p>U bekijkt het voorbeeld rustig op uw telefoon of computer. Daarna beslist u of u verder wilt.</p>
         </li>
-        <li class="step reveal" style="--i:2">
+        <li class="step">
           <span class="step-num" aria-hidden="true">3</span>
           <h3>Samen finetunen</h3>
           <p>Bevalt het? Dan zetten we samen de teksten, kleuren en wensen op punt tot het precies goed is.</p>
         </li>
-        <li class="step reveal" style="--i:3">
+        <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
           <h3>Akkoord en live</h3>
           <p>Pas als u 100% tevreden bent, betaalt u. Daarna gaat uw website live, op mobiel en desktop.</p>
         </li>
       </ol>
+        <div class="build-visual" aria-hidden="true">
+          <div class="canvas">
+            <div class="canvas-bar"><i></i><i></i><i></i><span class="canvas-label">Live</span></div>
+            <div class="canvas-view">
+              <svg class="sketch" viewBox="0 0 800 500"><path pathLength="1" d="M40 70H760"/><rect pathLength="1" x="40" y="30" width="130" height="22" rx="8"/><path pathLength="1" d="M560 41H620M640 41H700M720 41H760"/><path pathLength="1" d="M40 150H360M40 190H310"/><path pathLength="1" d="M40 236H330M40 256H280"/><rect pathLength="1" x="40" y="290" width="150" height="44" rx="22"/><rect pathLength="1" x="204" y="290" width="120" height="44" rx="22"/><rect pathLength="1" x="430" y="110" width="330" height="240" rx="16"/><path pathLength="1" d="M430 350L760 110M430 110L760 350"/><rect pathLength="1" x="40" y="390" width="226" height="80" rx="8"/><rect pathLength="1" x="287" y="390" width="226" height="80" rx="8"/><rect pathLength="1" x="534" y="390" width="226" height="80" rx="8"/></svg>
+              <img class="canvas-shot" src="assets/homepage-previews/salon-desktop.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              <span class="canvas-edge"></span>
+            </div>
+          </div>
+          <div class="canvas-phone"><img src="assets/homepage-previews/salon-mobile.webp" width="420" height="840" alt="" loading="lazy" decoding="async"></div>
+          <div class="canvas-swatches"><i></i><i></i><i></i></div>
+          <p class="canvas-live"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Akkoord en live</p>
+        </div>
+      </div>
     </div>
   </section>
 

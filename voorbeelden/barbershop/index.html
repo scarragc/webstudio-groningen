@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('sc');setTimeout(function(){if(!d.classList.contains('sc-ok'))d.classList.remove('sc')},2500)}})(document.documentElement)</script>
 
 <style>
 :root{
@@ -90,7 +90,7 @@ main:focus{outline:none}
   .js .nav-links a{min-height:52px;padding:0;font-size:16px;color:var(--head-ink);border-bottom:1px solid var(--line)}
   .js .nav-links a:last-child{border-bottom:0}
 }
-@media(max-width:359px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
+@media(max-width:389px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
 
 /* knoppen */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:1.5px solid transparent;border-radius:var(--radius-btn);font:600 16px/1.3 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
@@ -184,13 +184,6 @@ h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.015em}
   .services figure{aspect-ratio:3/4;position:sticky;top:104px}
 }
 
-/* band */
-.band{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(360px,44vw,520px);padding:120px 0 48px}
-.band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.band::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(22,19,17,.96),rgba(22,19,17,.7) 40%,rgba(22,19,17,.05) 80%)}
-.band .container{width:100%}
-.band p{max-width:520px;font:400 clamp(28px,3.8vw,44px)/1.15 var(--display)}
-
 /* faq */
 .faq{max-width:760px}
 .faq .head{margin-bottom:40px}
@@ -267,6 +260,29 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 @keyframes kenburns{to{transform:scale(1.09) translate3d(-1%,0,0)}}
 @keyframes gold{from{opacity:.4;transform:translate3d(3%,-2%,0) scale(.96)}to{opacity:1;transform:translate3d(-7%,4%,0) scale(1.1)}}
 @keyframes draw{0%{transform:scaleX(0)}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* ---- scroll-moment: het bezoek als zijwaartse reel ---- */
+.reel{background:#0F0D0B}
+.reel-head{margin-bottom:32px}
+.reel-head h2{max-width:720px}
+.reel-track{display:grid;gap:24px;max-width:1168px;margin:0 auto;padding:0 24px}
+.reel-track figure{border:1px solid rgba(211,179,115,.3);padding:10px}
+.reel-track .shot{aspect-ratio:4/3;overflow:hidden}
+.reel-track img{width:100%;height:100%;object-fit:cover}
+.reel-track figcaption{display:flex;gap:14px;align-items:baseline;padding:14px 4px 4px;font:400 22px/1.3 var(--display)}
+.reel-track figcaption b{font:600 14px var(--body);color:var(--brass);font-variant-numeric:tabular-nums}
+.reel-bar{display:none}
+@media(min-width:700px){.reel-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-height:560px){
+  .sc .reel{height:340vh;height:340svh;padding:0}
+  .sc .reel-pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .sc .reel-head{width:100%}
+  .sc .reel-track{display:flex;width:max-content;max-width:none;margin:0;padding:0 24px;will-change:transform}
+  .sc .reel-track li{flex:none;width:min(78vw,560px,max(230px,calc((100vh - 360px)*1.333)))}
+  .sc .reel-track img{will-change:transform}
+  .sc .reel-bar{display:block;width:min(320px,60%);height:2px;margin:28px auto 0;background:rgba(245,240,235,.18)}
+  .sc .reel-bar i{display:block;height:100%;background:var(--brass);transform:scaleX(0);transform-origin:0 50%}
+}
 </style>
 </head>
 <body>
@@ -344,9 +360,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
     </div>
   </section>
 
-  <section class="band" aria-label="Ons gereedschap">
-    <img src="./img/barber-gereedschap.jpg" alt="Tondeuse, scheermes, kam en scheerkwast netjes uitgestald op een houten blad" width="1152" height="864" loading="lazy">
-    <div class="container"><p class="reveal">Goed gereedschap, vaste hand, oog voor detail</p></div>
+  <section class="reel" id="bezoek" aria-labelledby="h-bezoek">
+    <div class="reel-pin">
+      <div class="container reel-head">
+        <p class="kicker">Uw bezoek</p>
+        <h2 id="h-bezoek">Goed gereedschap, vaste hand, oog voor detail</h2>
+      </div>
+      <ol class="reel-track">
+        <li><figure><div class="shot"><img src="./img/barber-stoel.jpg" alt="Zwarte barbierstoel voor een groen betegelde wand" width="1280" height="720" loading="lazy"></div><figcaption><b aria-hidden="true">01</b>Neem plaats</figcaption></figure></li>
+        <li><figure><div class="shot"><img src="./img/barber-knippen.jpg" alt="Kapper werkt een fade bij met de tondeuse" width="1152" height="864" loading="lazy"></div><figcaption><b aria-hidden="true">02</b>Knippen</figcaption></figure></li>
+        <li><figure><div class="shot"><img src="./img/barber-baard.jpg" alt="Barbier knipt een volle baard bij met schaar en kam" width="1152" height="864" loading="lazy"></div><figcaption><b aria-hidden="true">03</b>Baard</figcaption></figure></li>
+        <li><figure><div class="shot"><img src="./img/barber-gereedschap.jpg" alt="Tondeuse, scheermes, kam en scheerkwast op een houten blad" width="1152" height="864" loading="lazy"></div><figcaption><b aria-hidden="true">04</b>Afwerking</figcaption></figure></li>
+      </ol>
+      <div class="reel-bar" aria-hidden="true"><i></i></div>
+    </div>
   </section>
 
   <section id="faq" aria-labelledby="h-faq">
@@ -395,7 +422,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 
 <footer>
   <p>Voorbeeld Barbershop Groningen &middot; Voorbeeldstraat 12, Groningen</p>
-  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a></p>
+  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a><a href="../../privacy/">Privacy</a></p>
+  <p>Fictief voorbeeld: deze pagina heeft geen formulieren en plaatst geen cookies.</p>
 </footer>
 <script>
 (function(){
@@ -494,6 +522,49 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
   });
   // pas na het dichtklappen bij het laden gaan de FAQ-overgangen aan
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('anim')})});
+
+  /* ---- scroll-scène: voortgang 0-1 van een vastgezette sectie, licht nagedempt ---- */
+  function clamp(v){return v<0?0:v>1?1:v}
+  function range(p,a,b){return clamp((p-a)/(b-a))}
+  function ease(t){return t*t*(3-2*t)}
+  function scene(sec,render){
+    if(!sec)return;
+    var de=document.documentElement,pin=sec.firstElementChild,cur=-1,target=0,raf=0;
+    function tick(){
+      cur+=(target-cur)*.16;
+      if(Math.abs(target-cur)<.0006)cur=target;
+      render(cur);
+      raf=cur===target?0:requestAnimationFrame(tick);
+    }
+    function measure(){
+      var cs=getComputedStyle(pin);
+      if(!de.classList.contains('sc')||cs.position!=='sticky'){cancelAnimationFrame(raf);raf=0;cur=-1;render(null);return}
+      target=clamp(((parseFloat(cs.top)||0)-sec.getBoundingClientRect().top)/Math.max(1,sec.offsetHeight-pin.offsetHeight));
+      if(cur<0){cur=target;render(cur);return}
+      if(!raf&&cur!==target)raf=requestAnimationFrame(tick);
+    }
+    window.addEventListener('scroll',measure,{passive:true});
+    window.addEventListener('resize',measure);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){de.classList.toggle('sc',!e.matches);measure()});
+    measure();
+  }
+  (function(){
+    var sec=document.getElementById('bezoek'),track=sec.querySelector('.reel-track'),items=track.children,imgs=track.querySelectorAll('img'),bar=sec.querySelector('.reel-bar i');
+    scene(sec,function(p){
+      if(p===null){track.removeAttribute('style');[].forEach.call(imgs,function(el){el.removeAttribute('style')});return}
+      var vw=document.documentElement.clientWidth,first=items[0],last=items[items.length-1],k=range(p,.06,.94);
+      var start=(vw-first.offsetWidth)/2-first.offsetLeft,end=(vw-last.offsetWidth)/2-last.offsetLeft;
+      var x=start+(end-start)*k;
+      track.style.transform='translate3d('+x+'px,0,0)';
+      [].forEach.call(items,function(li,i){
+        var off=(li.offsetLeft+x+li.offsetWidth/2-vw/2)/vw,a=clamp(Math.abs(off)*1.4);
+        imgs[i].style.transform='translate3d('+off*-36+'px,0,0) scale(1.14)';
+        imgs[i].style.filter='brightness('+(1-a*.5)+')';
+      });
+      bar.style.transform='scaleX('+k+')';
+    });
+  })();
+  document.documentElement.classList.add('sc-ok');
 })();
 </script>
 </body>

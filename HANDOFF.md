@@ -96,3 +96,21 @@ Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.j
 - Tabverschuiving bewust 20px: meer dan de containermarge van 24px geeft horizontale overflow op mobiel.
 - Homepage-previews niet opnieuw gemaakt (de stilstaande weergave is gelijk).
 - Cloudflare Pages moet nog handmatig geüpload worden (zie Deploy hierboven).
+
+## Scrolltide-upgrade: scroll-momenten (25 december 2026)
+
+Gebouwd op de patronen van de Scrolltide AI Studio-skill, in plain HTML/CSS/JS (geen libraries, geen build-stap).
+
+| Pagina | Sectie | Moment |
+|--------|--------|--------|
+| `/` | `#hoe-het-werkt` | Een website bouwt zichzelf in vier stappen: schets, demo, finetunen, live |
+| `voorbeelden/salon/` | `#sfeer` | Boogvenster gaat open, tweede foto schuift erin |
+| `voorbeelden/garage/` | `#controle` (nieuw) | Diagnosescan over de werkplaatsfoto, vier diensten lichten op |
+| `voorbeelden/barbershop/` | `#bezoek` (nieuw, vervangt de fotoband) | Zijwaartse reel met vier foto's |
+
+- De functie `scene()` is op alle vier de pagina's gelijk (`script.js` en inline op de voorbeelden): wijzigingen overal doorvoeren. Elke sectie heeft een eigen `render(p)`; `render(null)` is de stilstaande weergave.
+- De vastgezette weergave geldt alleen met de klasse `sc` op `<html>` en een schermhoogte vanaf 560px. Zonder JS, met `prefers-reduced-motion`, op lage schermen of na een scriptfout staat alles stil en zichtbaar.
+- Verder aangepast: privacylink en "fictief voorbeeld"-regel in de footers van de voorbeelden, dekkender header op de garage, kleinere merknaam onder 390px.
+- Homepage-previews opnieuw gemaakt (zelfde formaten).
+- Nog open (niet in de repo vastgelegd): herkomst en gebruiksrechten van de foto's, en voorwaarden voor opzeggen/terugbetalen van de optionele €35 per maand.
+- Cloudflare Pages moet nog apart gedeployed worden (zie Deploy hierboven).

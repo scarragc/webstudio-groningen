@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('sc');setTimeout(function(){if(!d.classList.contains('sc-ok'))d.classList.remove('sc')},2500)}})(document.documentElement)</script>
 
 <style>
 :root{
@@ -90,7 +90,7 @@ main:focus{outline:none}
   .js .nav-links a{min-height:52px;padding:0;font-size:16px;color:var(--head-ink);border-bottom:1px solid var(--line)}
   .js .nav-links a:last-child{border-bottom:0}
 }
-@media(max-width:359px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
+@media(max-width:389px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
 
 /* knoppen */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:1.5px solid transparent;border-radius:var(--radius-btn);font:600 16px/1.3 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
@@ -256,6 +256,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 @keyframes pop{from{opacity:0;scale:.6}}
 @keyframes float{50%{translate:0 -12px}}
 @keyframes blush{from{opacity:.45;transform:translate3d(-6%,0,0) scale(.92)}to{opacity:1;transform:translate3d(12%,8%,0) scale(1.08)}}
+
+/* ---- scroll-moment: het boogvenster gaat open ---- */
+.portal-caps{display:grid;gap:8px;margin-top:24px;text-align:center;font:400 clamp(18px,2.2vw,24px)/1.4 var(--display);color:var(--ink-2)}
+@media(min-height:560px){
+  .sc .portal{height:320vh;height:320svh;padding:0}
+  .sc .portal-pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);overflow:hidden}
+  .sc .portal-inner{display:flex;flex-direction:column;height:100%;padding-top:28px;padding-bottom:24px}
+  .sc .portal .section-head{margin-bottom:20px}
+  .sc .portal .gallery{display:block;position:relative;flex:1;min-height:0}
+  .sc .portal .gallery figure{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;will-change:clip-path}
+  .sc .portal .gallery figure:first-child{clip-path:inset(6% 32% 0 32% round 999px 999px 24px 24px)}
+  .sc .portal .gallery figure:last-child{clip-path:inset(100% 0 0 0)}
+  .sc .portal .gallery img{transition:none;transform-origin:50% 60%}
+  .sc .portal-caps{grid-template-areas:'c';margin-top:16px;min-height:2.8em;align-items:center}
+  .sc .portal-caps li{grid-area:c}
+  .sc .portal-caps li+li{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -354,15 +371,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
     </div>
   </section>
 
-  <section id="sfeer" aria-labelledby="h-sfeer">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="kicker">Onze sfeer</p>
-        <h2 id="h-sfeer">Een plek om tot rust te komen</h2>
-      </div>
-      <div class="gallery">
-        <figure class="reveal"><img src="./img/salon-huidverzorging.jpg" alt="Gezichtsmassage met een verzorgende steen tijdens een huidbehandeling" width="1152" height="864" loading="lazy"></figure>
-        <figure class="reveal" style="--i:1"><img src="./img/salon-details.jpg" alt="Verzorgde details in de salon: handdoek, kammen, schaar en flesjes" width="1152" height="864" loading="lazy"></figure>
+  <section id="sfeer" class="portal" aria-labelledby="h-sfeer">
+    <div class="portal-pin">
+      <div class="container portal-inner">
+        <div class="section-head">
+          <p class="kicker">Onze sfeer</p>
+          <h2 id="h-sfeer">Een plek om tot rust te komen</h2>
+        </div>
+        <div class="gallery">
+          <figure><img src="./img/salon-huidverzorging.jpg" alt="Gezichtsmassage met een verzorgende steen tijdens een huidbehandeling" width="1152" height="864" loading="lazy"></figure>
+          <figure><img src="./img/salon-details.jpg" alt="Verzorgde details in de salon: handdoek, kammen, schaar en flesjes" width="1152" height="864" loading="lazy"></figure>
+        </div>
+        <ul class="portal-caps">
+          <li>Neem even de tijd voor uzelf.</li>
+          <li>Gezichtsbehandelingen, manicures en huidverzorging.</li>
+          <li>Persoonlijk, in een ontspannen sfeer.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -388,7 +412,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 
 <footer>
   <p>Voorbeeld Salon Groningen &middot; Voorbeeldstraat 12, Groningen</p>
-  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a></p>
+  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a><a href="../../privacy/">Privacy</a></p>
+  <p>Fictief voorbeeld: deze pagina heeft geen formulieren en plaatst geen cookies.</p>
 </footer>
 <script>
 (function(){
@@ -485,6 +510,48 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
       b.setAttribute('aria-expanded',String(open));item.classList.toggle('closed',!open);
     });
   });
+
+  /* ---- scroll-scène: voortgang 0-1 van een vastgezette sectie, licht nagedempt ---- */
+  function clamp(v){return v<0?0:v>1?1:v}
+  function range(p,a,b){return clamp((p-a)/(b-a))}
+  function ease(t){return t*t*(3-2*t)}
+  function scene(sec,render){
+    if(!sec)return;
+    var de=document.documentElement,pin=sec.firstElementChild,cur=-1,target=0,raf=0;
+    function tick(){
+      cur+=(target-cur)*.16;
+      if(Math.abs(target-cur)<.0006)cur=target;
+      render(cur);
+      raf=cur===target?0:requestAnimationFrame(tick);
+    }
+    function measure(){
+      var cs=getComputedStyle(pin);
+      if(!de.classList.contains('sc')||cs.position!=='sticky'){cancelAnimationFrame(raf);raf=0;cur=-1;render(null);return}
+      target=clamp(((parseFloat(cs.top)||0)-sec.getBoundingClientRect().top)/Math.max(1,sec.offsetHeight-pin.offsetHeight));
+      if(cur<0){cur=target;render(cur);return}
+      if(!raf&&cur!==target)raf=requestAnimationFrame(tick);
+    }
+    window.addEventListener('scroll',measure,{passive:true});
+    window.addEventListener('resize',measure);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){de.classList.toggle('sc',!e.matches);measure()});
+    measure();
+  }
+  (function(){
+    var sec=document.getElementById('sfeer'),fig=sec.querySelectorAll('.gallery figure'),img=sec.querySelectorAll('.gallery img'),cap=sec.querySelectorAll('.portal-caps li');
+    scene(sec,function(p){
+      if(p===null){[].forEach.call([fig[0],fig[1],img[0],img[1],cap[0],cap[1],cap[2]],function(el){el.removeAttribute('style')});return}
+      var narrow=window.innerWidth<700,open=ease(range(p,.05,.45)),rise=ease(range(p,.55,.88));
+      var side=(narrow?18:32)*(1-open),r=999-975*range(open,.55,1);
+      fig[0].style.clipPath='inset('+6*(1-open)+'% '+side+'% 0 '+side+'% round '+r+'px '+r+'px 24px 24px)';
+      img[0].style.transform='scale('+(1.3-.3*open)+')';
+      var r2=999-975*range(rise,.6,1);
+      fig[1].style.clipPath='inset('+100*(1-rise)+'% 0 0 0 round '+r2+'px '+r2+'px 24px 24px)';
+      img[1].style.transform='scale('+(1.2-.2*rise)+')';
+      var o=[1-range(p,.24,.32),range(p,.32,.4)*(1-range(p,.58,.66)),range(p,.66,.74)];
+      [].forEach.call(cap,function(c,i){c.style.opacity=o[i];c.style.transform='translateY('+(1-o[i])*12+'px)'});
+    });
+  })();
+  document.documentElement.classList.add('sc-ok');
 })();
 </script>
 </body>

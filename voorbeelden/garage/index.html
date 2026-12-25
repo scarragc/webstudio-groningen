@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-ok'))d.classList.remove('rv')},2500)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('sc');setTimeout(function(){if(!d.classList.contains('sc-ok'))d.classList.remove('sc')},2500)}})(document.documentElement)</script>
 
 <style>
 :root{
@@ -20,7 +20,7 @@
   --display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--progress:#F26A21;
   --cta-bg:#F26A21;--cta-ink:#14171F;--cta-hover:#FF8540;--cta-shadow:rgba(214,84,12,.8);--btn-line:rgba(20,23,31,.32);
   --radius-btn:4px;--focus:#A8420B;--spot:rgba(242,106,33,.09);
-  --bar-bg:#0C0E13;--head-bg:#EDEFF2;--head-glass:rgba(237,239,242,.84);--head-ink:#14171F;--head-muted:#535B6B;
+  --bar-bg:#0C0E13;--head-bg:#EDEFF2;--head-glass:rgba(237,239,242,.95);--head-ink:#14171F;--head-muted:#535B6B;
   --brand-font:700 18px/1.15 'Space Grotesk',system-ui,sans-serif;
   --cut:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));
 }
@@ -91,7 +91,7 @@ main:focus{outline:none}
   .js .nav-links a{min-height:52px;padding:0;font-size:16px;color:var(--head-ink);border-bottom:1px solid var(--line)}
   .js .nav-links a:last-child{border-bottom:0}
 }
-@media(max-width:359px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
+@media(max-width:389px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
 
 /* knoppen */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:1.5px solid transparent;border-radius:var(--radius-btn);font:600 16px/1.3 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
@@ -272,6 +272,35 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 @keyframes ping{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.2)}}
 @keyframes sweep{to{transform:translateX(110%)}}
 @keyframes glide{45%,100%{transform:translateX(290%)}}
+
+/* ---- scroll-moment: de diagnosescan ---- */
+.scan{background:var(--graphite);color:#fff}
+.scan .kicker{color:#FF8D4D}
+.scan .section-head{margin-bottom:32px}
+.scan-view{position:relative;aspect-ratio:16/9;overflow:hidden;clip-path:var(--cut);background:#0C0E13}
+.scan-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-base,.scan-line,.scan-read{display:none}
+.scan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.scan-list li{padding:14px 16px;border-top:3px solid var(--orange);background:#222834}
+.scan-list strong{display:block;font:600 17px/1.3 var(--display)}
+.scan-list span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#C3C9D6}
+@media(min-width:800px){.scan-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:799px){.sc .scan-pin .scan-view{flex-basis:340px}.scan-list li{padding:10px 12px}}
+@media(min-height:560px){
+  .sc .scan{height:300vh;height:300svh;padding:0}
+  .sc .scan-pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);overflow:hidden}
+  .sc .scan-inner{display:flex;flex-direction:column;justify-content:center;height:100%;padding-top:24px;padding-bottom:24px}
+  .sc .scan .section-head{margin-bottom:20px}
+  .sc .scan-view{aspect-ratio:auto;flex:0 1 520px;min-height:120px}
+  .sc .scan-view img{object-position:62% center}
+  .sc .scan-base{display:block;filter:grayscale(1) brightness(.5) contrast(1.25)}
+  .sc .scan-base+img{clip-path:inset(0 100% 0 0)}
+  .sc .scan-view::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px}
+  .sc .scan-line{display:block;position:absolute;top:0;bottom:0;left:0;z-index:1;width:3px;margin-left:-1px;background:var(--orange);box-shadow:0 0 24px 6px rgba(242,106,33,.55)}
+  .sc .scan-read{display:block;position:absolute;right:16px;top:16px;z-index:1;padding:6px 12px;background:#0C0E13;font:600 13px/1.4 var(--display);font-variant-numeric:tabular-nums}
+  .sc .scan-list li{border-top-color:#4A5264;transition:border-color .3s,background-color .3s}
+  .sc .scan-list li.on{border-top-color:var(--orange);background:#2E3544}
+}
 </style>
 </head>
 <body>
@@ -323,6 +352,29 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
         <li><a href="#diensten" data-tab="3">Banden<svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </nav>
+  </section>
+
+  <section class="scan" id="controle" aria-labelledby="h-scan">
+    <div class="scan-pin">
+      <div class="container scan-inner">
+        <div class="section-head">
+          <p class="kicker">Rondom nagekeken</p>
+          <h2 id="h-scan">Van APK tot banden</h2>
+        </div>
+        <div class="scan-view">
+          <img class="scan-base" src="./img/garage-werkplaats.jpg" alt="" width="1280" height="720" loading="lazy">
+          <img src="./img/garage-werkplaats.jpg" alt="Zilvergrijze auto op de hefbrug tijdens een controle" width="1280" height="720" loading="lazy">
+          <span class="scan-line" aria-hidden="true"></span>
+          <span class="scan-read" aria-hidden="true">Scan 0%</span>
+        </div>
+        <ul class="scan-list">
+          <li><strong>APK-keuring</strong><span>Keuring volgens RDW-normen</span></li>
+          <li><strong>Onderhoud</strong><span>Kleine en grote beurt</span></li>
+          <li><strong>Reparatie</strong><span>Elektronische storingsdiagnose</span></li>
+          <li><strong>Banden</strong><span>Uitlijnen en balanceren</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="services" id="diensten" aria-labelledby="h-diensten">
@@ -422,7 +474,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
 
 <footer>
   <p>Voorbeeld Garage Groningen &middot; Voorbeeldstraat 12, Groningen</p>
-  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a></p>
+  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a><a href="../../privacy/">Privacy</a></p>
+  <p>Fictief voorbeeld: deze pagina heeft geen formulieren en plaatst geen cookies.</p>
 </footer>
 <script>
 (function(){
@@ -519,6 +572,44 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;co
       b.setAttribute('aria-expanded',String(open));item.classList.toggle('closed',!open);
     });
   });
+
+  /* ---- scroll-scène: voortgang 0-1 van een vastgezette sectie, licht nagedempt ---- */
+  function clamp(v){return v<0?0:v>1?1:v}
+  function range(p,a,b){return clamp((p-a)/(b-a))}
+  function ease(t){return t*t*(3-2*t)}
+  function scene(sec,render){
+    if(!sec)return;
+    var de=document.documentElement,pin=sec.firstElementChild,cur=-1,target=0,raf=0;
+    function tick(){
+      cur+=(target-cur)*.16;
+      if(Math.abs(target-cur)<.0006)cur=target;
+      render(cur);
+      raf=cur===target?0:requestAnimationFrame(tick);
+    }
+    function measure(){
+      var cs=getComputedStyle(pin);
+      if(!de.classList.contains('sc')||cs.position!=='sticky'){cancelAnimationFrame(raf);raf=0;cur=-1;render(null);return}
+      target=clamp(((parseFloat(cs.top)||0)-sec.getBoundingClientRect().top)/Math.max(1,sec.offsetHeight-pin.offsetHeight));
+      if(cur<0){cur=target;render(cur);return}
+      if(!raf&&cur!==target)raf=requestAnimationFrame(tick);
+    }
+    window.addEventListener('scroll',measure,{passive:true});
+    window.addEventListener('resize',measure);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){de.classList.toggle('sc',!e.matches);measure()});
+    measure();
+  }
+  (function(){
+    var sec=document.getElementById('controle'),top=sec.querySelector('.scan-base').nextElementSibling,line=sec.querySelector('.scan-line'),read=sec.querySelector('.scan-read'),li=sec.querySelectorAll('.scan-list li');
+    scene(sec,function(p){
+      if(p===null){top.removeAttribute('style');line.removeAttribute('style');[].forEach.call(li,function(el){el.classList.remove('on')});return}
+      var k=range(p,.06,.86);
+      top.style.clipPath='inset(0 '+100*(1-k)+'% 0 0)';
+      line.style.left=100*k+'%';line.style.opacity=k>0&&k<1?1:0;
+      read.textContent='Scan '+Math.round(100*k)+'%';
+      [].forEach.call(li,function(el,i){el.classList.toggle('on',k>=(i+1)/li.length-.02)});
+    });
+  })();
+  document.documentElement.classList.add('sc-ok');
 })();
 </script>
 </body>
