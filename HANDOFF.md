@@ -86,3 +86,13 @@ Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.j
 - Zonder JavaScript zijn menu, alle tabpanelen en alle FAQ-antwoorden zichtbaar.
 - Homepage-previews opnieuw gemaakt: desktop 1200x750 (viewport 1280x800), card 720x450, mobiel 420x840 (viewport 390x780), zonder `.ws-bar`. Voor salon en garage is de herohoogte bij de desktopopname opgerekt tot de viewport.
 - Cloudflare Pages moet nog handmatig geüpload worden (zie Deploy hierboven).
+
+## Animaties voorbeeldpagina's (25 december 2026)
+
+- Alleen `voorbeelden/{salon,garage,barbershop}/index.html`, pure CSS en vanilla JS. Het gedeelde blok staat onder `/* ---- beweging` en is in de drie bestanden gelijk, net als het script: wijzigingen op alle drie doorvoeren.
+- Overal: gestaffelde hero-entree, voortgangsbalk (`.progress`, kleur via `--progress`), scroll-reveals (`.reveal` met `--i` voor stagger), shine en tik-schaal op CTA-knoppen.
+- Salon: zwevend detailbeeld, blush-gloed, schuivende tabwissel. Garage: accentlijn en shimmer op de dienstenstrook, pulserende stip, schuivende tab-indicator, lift op de werkstappen. Barbershop: gouden gloed, Ken Burns, onderstreping op de diensten, FAQ met hoogte- en opacity-overgang.
+- Zonder JS is alles zichtbaar. Met `prefers-reduced-motion` staat alles stil en is de voortgangsbalk verborgen. Zonder IntersectionObserver of bij een scriptfout (2,5s) blijven de reveals zichtbaar.
+- Tabverschuiving bewust 20px: meer dan de containermarge van 24px geeft horizontale overflow op mobiel.
+- Homepage-previews niet opnieuw gemaakt (de stilstaande weergave is gelijk).
+- Cloudflare Pages moet nog handmatig geüpload worden (zie Deploy hierboven).
