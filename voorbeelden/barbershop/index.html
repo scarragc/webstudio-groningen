@@ -6,615 +6,410 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Voorbeeld Barbershop Groningen</title>
 <meta name="description" content="Voorbeeldwebsite van een barbershop in Groningen, gemaakt door WebStudio Groningen.">
-<meta name="theme-color" content="#1C1917">
+<meta name="theme-color" content="#161311">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(d){d.classList.add('js');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rv')})(document.documentElement)</script>
+
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --espresso:#1C1917;--espresso-light:#292524;--espresso-mid:#3D3835;
-  --brass:#C9A96E;--brass-dark:#A88C52;--brass-light:rgba(201,169,110,0.12);
-  --offwhite:#F5F0EB;--cream:#FAF7F4;
-  --text-primary:#F5F0EB;--text-secondary:#A8A09A;--text-muted:#78716C;
-  --text-dark:#2C2825;--text-dark-sec:#5C5550;
-  --white:#FFFFFF;--border:rgba(245,240,235,0.08);--border-light:rgba(44,40,37,0.08);
-  --font-display:'DM Serif Display',Georgia,serif;
-  --font-body:'DM Sans',system-ui,sans-serif;
-  --radius:12px;--radius-sm:8px;
-  --ease:cubic-bezier(0.22,1,0.36,1);
+  --bg:#161311;--raised:#201C19;--ink:#F5F0EB;--ink-2:#C4BBB2;--muted:#A89F97;--line:rgba(245,240,235,.13);
+  --brass:#D3B373;--brass-ink:#73592A;--paper:#F2ECE3;--paper-ink:#231F1C;--paper-2:#574F48;
+  --display:'DM Serif Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);
+  --cta-bg:#D3B373;--cta-ink:#161311;--cta-hover:#E6CA8F;--cta-shadow:rgba(211,179,115,.45);--btn-line:rgba(245,240,235,.34);
+  --radius-btn:2px;--focus:#E6CA8F;--spot:rgba(211,179,115,.13);
+  --bar-bg:#0B0908;--head-bg:#161311;--head-glass:rgba(22,19,17,.82);--head-ink:#F5F0EB;--head-muted:#C4BBB2;
+  --brand-font:400 19px/1.15 'DM Serif Display',Georgia,serif;
 }
-html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);color:var(--text-primary);background:var(--espresso);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-
-.skip-link{
-  position:absolute;left:-9999px;top:auto;
-  background:var(--brass);color:var(--espresso);
-  padding:12px 24px;font-weight:500;font-size:14px;
-  z-index:9999;border-radius:0 0 var(--radius-sm) 0;
-  text-decoration:none;
-}
-.skip-link:focus{left:0;top:0}
-
-html.js-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
-html.js-reveal .reveal.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){
-  html.js-reveal .reveal{opacity:1;transform:none;transition:none}
-}
-
-.ws-bar{
-  position:sticky;top:0;z-index:200;
-  background:#0F0D0C;color:var(--text-secondary);
-  text-align:center;padding:10px 20px;
-  font-size:13px;line-height:1.5;
-}
-.ws-bar a{color:var(--brass);text-decoration:none;font-weight:500;white-space:nowrap}
-.ws-bar a:hover{color:var(--offwhite)}
-
-.nav{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 20px;max-width:1200px;margin:0 auto;
-}
-.nav-wrap{
-  background:rgba(28,25,23,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  position:sticky;top:40px;z-index:100;
-}
-.nav-brand{
-  font-family:var(--font-display);font-size:20px;
-  color:var(--offwhite);text-decoration:none;
-}
-.nav-links{display:none;align-items:center;gap:32px}
-.nav-links a{
-  font-size:14px;font-weight:500;color:var(--text-secondary);
-  text-decoration:none;transition:color 150ms;
-}
-.nav-links a:hover{color:var(--offwhite)}
-.nav-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--brass);color:var(--espresso);
-  font-size:14px;font-weight:500;line-height:1;
-  padding:10px 20px;border-radius:var(--radius-sm);
-  text-decoration:none;cursor:pointer;border:none;
-  transition:background 180ms var(--ease);
-}
-.nav-cta:hover{background:var(--brass-dark)}
-.nav-toggle{
-  display:flex;flex-direction:column;gap:5px;
-  background:none;border:none;cursor:pointer;
-  padding:8px 4px;min-width:44px;min-height:44px;
-  align-items:center;justify-content:center;
-}
-.nav-toggle span{
-  display:block;width:20px;height:1.5px;
-  background:var(--offwhite);border-radius:1px;
-  transition:transform 200ms,opacity 200ms;transform-origin:center;
-}
-.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
-.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
-
-.mobile-menu{
-  display:none;flex-direction:column;
-  background:var(--espresso-light);
-  border-bottom:1px solid var(--border);
-  padding:8px 20px 20px;
-}
-.mobile-menu.active{display:flex}
-.mobile-menu a{
-  display:block;padding:14px 0;
-  font-size:16px;font-weight:500;color:var(--text-primary);
-  text-decoration:none;border-bottom:1px solid var(--border);
-}
-.mobile-menu a:last-child{border-bottom:none}
-
-@media(min-width:768px){
-  .nav-links{display:flex}
-  .nav-toggle{display:none}
-}
-
-/* ── Hero ── */
-.hero{
-  position:relative;min-height:90vh;
-  display:flex;align-items:flex-end;
-  overflow:hidden;
-}
-.hero-img{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;object-position:center 30%;
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(
-    to top,
-    rgba(28,25,23,0.92) 0%,
-    rgba(28,25,23,0.6) 35%,
-    rgba(28,25,23,0.15) 65%,
-    rgba(28,25,23,0.0) 100%
-  );
-}
-.hero-content{
-  position:relative;z-index:2;
-  padding:0 20px 56px;
-  max-width:680px;
-}
-.hero-tag{
-  display:inline-block;
-  font-size:13px;font-weight:500;color:var(--brass);
-  margin-bottom:20px;letter-spacing:0.02em;
-}
-.hero h1{
-  font-family:var(--font-display);font-weight:400;
-  font-size:clamp(40px,8vw,72px);
-  line-height:1.05;letter-spacing:-0.02em;
-  color:var(--offwhite);margin-bottom:20px;
-}
-.hero-sub{
-  font-size:17px;line-height:1.65;
-  color:var(--text-secondary);
-  max-width:420px;margin-bottom:32px;
-}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-
-@media(min-width:1024px){
-  .hero-content{padding:0 0 72px 64px}
-}
-
-/* ── Shared ── */
-.container{max-width:1120px;margin:0 auto;padding:0 20px}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+.container{max-width:1168px;margin:0 auto;padding:0 24px}
 section{padding:72px 0}
-@media(min-width:768px){section{padding:100px 0}}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+p{text-wrap:pretty}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.skip-link{position:fixed;top:8px;left:8px;z-index:300;padding:12px 20px;border-radius:8px;background:var(--cta-bg);color:var(--cta-ink);font-weight:600;text-decoration:none;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main:focus{outline:none}
 
-.section-tag{
-  font-size:13px;font-weight:500;color:var(--brass);
-  margin-bottom:12px;display:block;
-}
-h2{
-  font-family:var(--font-display);font-weight:400;
-  font-size:clamp(28px,4vw,44px);line-height:1.1;
-  letter-spacing:-0.015em;margin-bottom:20px;
-}
+/* WebStudio Groningen-balk */
+.ws-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:24px;padding:4px 16px;background:var(--bar-bg);color:#E2E8F0;font:500 13px/1.4 var(--body);text-align:center;--focus:#34D399}
+.ws-label{padding:8px 0 2px}
+.ws-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:16px}
+.ws-bar a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.ws-bar a:hover{text-decoration-color:currentColor}
+.ws-bar a.ws-demo{min-height:32px;margin:6px 0;padding:0 14px;border-radius:999px;background:#34D399;color:#0F172A;font-weight:600;text-decoration:none;position:relative}
+.ws-bar a.ws-demo::after{content:'';position:absolute;inset:-6px 0}
+.ws-bar a.ws-demo:hover{background:#6EE7B7}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-family:var(--font-body);font-weight:500;font-size:15px;
-  border-radius:var(--radius-sm);padding:12px 28px;
-  border:1.5px solid transparent;text-decoration:none;
-  cursor:pointer;transition:background 180ms,border-color 180ms,color 180ms;
-  min-height:44px;
-}
-.btn:active{transform:scale(0.98)}
-.btn-brass{background:var(--brass);color:var(--espresso);border-color:var(--brass)}
-.btn-brass:hover{background:var(--brass-dark);border-color:var(--brass-dark)}
-.btn-outline-dark{background:transparent;color:var(--text-secondary);border-color:var(--border)}
-.btn-outline-dark:hover{background:rgba(245,240,235,0.04);color:var(--offwhite);border-color:rgba(245,240,235,0.16)}
-.btn-outline-light{background:transparent;color:var(--text-dark);border-color:var(--border-light)}
-.btn-outline-light:hover{background:rgba(44,40,37,0.04);border-color:rgba(44,40,37,0.16)}
-
-/* ── Editorial split ── */
-.editorial{
-  display:grid;gap:40px;align-items:center;
-}
-.editorial-img{
-  border-radius:var(--radius);overflow:hidden;
-}
-.editorial-img img{
-  width:100%;height:100%;object-fit:cover;
-  aspect-ratio:4/5;
-}
-.editorial-text h2{color:var(--offwhite)}
-.editorial-text p{
-  font-size:16px;line-height:1.7;color:var(--text-secondary);
-  margin-bottom:24px;max-width:440px;
+@media(max-width:599px){
+  .ws-bar{column-gap:12px;padding:0 12px}
+  .ws-links{display:contents}
+  .ws-bar .ws-links a:first-child{order:-1;width:100%;justify-content:center;min-height:44px}
+  .ws-long{display:none}
+  .ws-label{padding:0}
 }
 
-@media(min-width:768px){
-  .editorial{grid-template-columns:7fr 5fr;gap:56px}
+/* header */
+.site-head{position:sticky;top:0;z-index:100;background:var(--head-bg);border-bottom:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.site-head.scrolled{background:var(--head-glass);border-bottom-color:var(--line);box-shadow:0 12px 32px -24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.site-head.menu-open{background:var(--head-bg);border-bottom-color:var(--line)}
+.head-inner{display:flex;align-items:center;gap:12px;min-height:72px;max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px;margin-right:auto;text-decoration:none;color:var(--head-ink);line-height:1.15;min-width:0}
+.brand strong{font:var(--brand-font);white-space:nowrap}
+.brand small{font:500 12px/1.4 var(--body);color:var(--head-muted)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:500;color:var(--head-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--head-ink)}
+.head-inner a.nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:0 18px;border-radius:var(--radius-btn);background:var(--cta-bg);color:var(--cta-ink);font-size:15px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .2s}
+.head-inner a.nav-cta:hover,.head-inner a.nav-cta:focus-visible{background:var(--cta-hover);color:var(--cta-ink)}
+.head-inner a.nav-cta:active{transform:scale(.97)}
+.nav-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.nav-toggle span{width:22px;height:2px;border-radius:2px;background:var(--head-ink);transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(min-width:900px){.head-inner .nav-links{margin-right:8px}}
+@media(max-width:899px){
+  .head-inner{gap:8px;padding:0 12px 0 16px}
+  .cta-long{display:none}
+  html:not(.js) .site-head{position:relative}
+  html:not(.js) .head-inner{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  html:not(.js) .nav-links{order:3;width:100%;flex-wrap:wrap}
+  .js .nav-toggle{display:flex}
+  .js .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px 16px;max-height:calc(100vh - 72px);overflow-y:auto;background:var(--head-bg);border-bottom:1px solid var(--line);box-shadow:0 24px 32px -24px rgba(0,0,0,.4)}
+  .js .nav-links.open{display:flex}
+  .js .nav-links a{min-height:52px;padding:0;font-size:16px;color:var(--head-ink);border-bottom:1px solid var(--line)}
+  .js .nav-links a:last-child{border-bottom:0}
 }
+@media(max-width:359px){.brand strong{font-size:15px}.head-inner a.nav-cta{padding:0 12px}}
 
-/* ── Light section ── */
-.section-light{background:var(--offwhite);color:var(--text-dark)}
-.section-light h2{color:var(--text-dark)}
-.section-light .section-tag{color:var(--brass-dark)}
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:1.5px solid transparent;border-radius:var(--radius-btn);font:600 16px/1.3 var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn .ico:last-child{transition:transform .2s var(--ease)}
+.btn:hover .ico.go{transform:translateX(3px)}
+.btn-solid{background:var(--cta-bg);color:var(--cta-ink);box-shadow:0 12px 24px -14px var(--cta-shadow)}
+.btn-solid:hover{background:var(--cta-hover)}
+.btn-line{color:inherit;border-color:var(--btn-line)}
+.btn-line:hover{border-color:currentColor}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ── Diensten ── */
-.diensten-layout{
-  display:grid;gap:40px;
-}
-.diensten-photo{
-  border-radius:var(--radius);overflow:hidden;
-}
-.diensten-photo img{
-  width:100%;height:100%;object-fit:cover;
-  aspect-ratio:3/4;
-}
-.diensten-list{display:flex;flex-direction:column;gap:0}
-.dienst-item{
-  padding:24px 0;
-  border-bottom:1px solid var(--border-light);
-  display:grid;grid-template-columns:auto 1fr;gap:16px;
-  align-items:start;
-}
-.dienst-item:first-child{padding-top:0}
-.dienst-item:last-child{border-bottom:none}
-.dienst-num{
-  font-family:var(--font-display);font-size:28px;
-  color:var(--brass-dark);line-height:1;
-  min-width:32px;padding-top:2px;
-}
-.dienst-item h3{
-  font-family:var(--font-display);font-size:20px;font-weight:400;
-  color:var(--text-dark);margin-bottom:4px;
-}
-.dienst-item p{
-  font-size:14px;line-height:1.6;color:var(--text-dark-sec);
-}
+/* licht dat de cursor volgt */
+.spot{--mx:50%;--my:50%;position:relative;isolation:isolate}
+.spot::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(280px circle at var(--mx) var(--my),var(--spot),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spot:hover::before,.spot:focus-visible::before{opacity:1}
 
-@media(min-width:768px){
-  .diensten-layout{grid-template-columns:5fr 7fr;gap:56px;align-items:start}
-}
+/* scroll-reveal: alleen met JS en zonder reduced motion */
+.rv .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease) calc(var(--i,0)*90ms),transform .7s var(--ease) calc(var(--i,0)*90ms)}
+.rv .reveal.visible,.rv .reveal:focus-within{opacity:1;transform:none}
 
-/* ── Detail photo band ── */
-.detail-band{
-  position:relative;overflow:hidden;
-  height:clamp(280px,40vw,480px);
-}
-.detail-band img{
-  width:100%;height:100%;object-fit:cover;
-  object-position:center 40%;
-}
-.detail-band-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to right,rgba(28,25,23,0.7) 0%,rgba(28,25,23,0) 60%);
-}
-.detail-band-text{
-  position:absolute;bottom:40px;left:20px;z-index:2;
-  max-width:360px;
-}
-.detail-band-text blockquote{
-  font-family:var(--font-display);font-size:clamp(22px,3vw,32px);
-  line-height:1.2;color:var(--offwhite);font-style:normal;
-}
-@media(min-width:768px){
-  .detail-band-text{left:64px;bottom:56px}
-}
-
-/* ── FAQ ── */
-.faq-grid{max-width:720px;margin:0 auto}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-item:last-child{border-bottom:none}
-.faq-trigger{
-  display:flex;align-items:center;justify-content:space-between;
-  width:100%;gap:16px;
-  padding:24px 0;
-  background:none;border:none;cursor:pointer;
-  font-family:var(--font-body);font-size:16px;font-weight:500;
-  color:var(--offwhite);text-align:left;line-height:1.5;
-}
-.faq-trigger:hover{color:var(--brass)}
-.faq-trigger svg{
-  width:20px;height:20px;flex-shrink:0;
-  stroke:var(--text-muted);stroke-width:2;
-  transition:transform 250ms var(--ease);
-}
-.faq-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
-.faq-content{
-  max-height:0;overflow:hidden;
-  transition:max-height 350ms var(--ease);
-}
-.faq-content-inner{
-  padding:0 0 24px;
-  font-size:15px;line-height:1.7;color:var(--text-secondary);
-}
-
-/* ── Contact ── */
-.contact-section{text-align:center}
-.contact-section h2{color:var(--offwhite)}
-.contact-details{
-  max-width:480px;margin:0 auto 32px;
-  display:flex;flex-direction:column;gap:14px;
-  align-items:center;
-}
-.contact-line{
-  font-size:16px;color:var(--text-secondary);
-  display:flex;align-items:center;gap:10px;
-}
-.contact-line svg{
-  width:18px;height:18px;stroke:var(--brass);
-  stroke-width:1.5;flex-shrink:0;fill:none;
-}
-.contact-line a{
-  color:var(--text-secondary);text-decoration:none;
-  transition:color 150ms;
-}
-.contact-line a:hover{color:var(--offwhite)}
-.contact-actions{
-  display:flex;flex-direction:column;gap:12px;
-  justify-content:center;align-items:center;
-}
-@media(min-width:480px){.contact-actions{flex-direction:row}}
-
-/* ── Footer ── */
-footer{
-  background:#0F0D0C;border-top:1px solid var(--border);
-  padding:24px 0;text-align:center;
-  font-size:13px;color:var(--text-muted);
-}
-
-:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-::selection{background:rgba(201,169,110,0.2)}
-
+@media(min-width:768px){section{padding:112px 0}.container{padding:0 32px}}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+h1,h2,h3{font-weight:400}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.015em}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;font-weight:600;color:var(--brass)}
+.kicker::before{content:'';width:32px;height:5px;border-block:1px solid currentColor}
+
+/* hero */
+.hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(760px,calc(100svh - 72px));padding:200px 0 56px;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(to top,#161311 4%,rgba(22,19,17,.9) 45%,rgba(22,19,17,.66) 74%,rgba(22,19,17,.2))}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 45% at 72% 16%,rgba(230,170,90,.16),transparent 70%)}
+.hero .container{width:100%}
+.hero-copy{max-width:640px}
+.hero h1{font-size:clamp(44px,7.6vw,88px);line-height:.99;letter-spacing:-.025em}
+.hero h1 span{color:var(--brass)}
+.hero-sub{max-width:440px;margin:24px 0 32px;font-size:18px;color:#DDD5CC}
+.rail{border-block:1px solid var(--line);background:var(--raised)}
+.rail ul{display:grid;font-size:14px;color:var(--ink-2)}
+.rail li{display:flex;align-items:center;gap:12px;min-height:60px}
+.rail li+li{border-top:1px solid var(--line)}
+.rail .ico{color:var(--brass)}
+.rail a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+@media(max-width:899px){
+  .hero{min-height:0;padding:280px 0 56px}
+  .hero-img{height:460px;object-position:66% center}
+  .hero::before{background:linear-gradient(to bottom,rgba(22,19,17,.05),rgba(22,19,17,.3) 180px,rgba(22,19,17,.88) 310px,#161311 450px)}
+}
+@media(min-width:900px){
+  .hero{align-items:center;padding:64px 0 96px}
+  .hero::before{background:linear-gradient(to right,rgba(22,19,17,.95) 8%,rgba(22,19,17,.82) 38%,rgba(22,19,17,.2) 68%,rgba(22,19,17,.05)),linear-gradient(to top,rgba(22,19,17,.7),transparent 35%)}
+  .hero-img{object-position:center}
+  .rail ul{grid-template-columns:1fr auto 1fr;justify-items:center}
+  .rail li:first-child{justify-self:start}.rail li:last-child{justify-self:end}
+  .rail li+li{border-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .9s var(--ease) both}
+  .hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+}
+
+/* vakmanschap */
+.editorial{display:grid;gap:48px;align-items:center}
+.framed{position:relative;padding:12px;border:1px solid rgba(211,179,115,.4)}
+.framed figure{aspect-ratio:4/5;overflow:hidden}
+.framed img{width:100%;height:100%;object-fit:cover}
+.editorial h2{margin-bottom:24px}
+.editorial p.body{max-width:460px;margin-bottom:20px;color:var(--ink-2)}
+.editorial .btn{margin-top:12px}
+@media(min-width:800px){.editorial{grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:80px}}
+
+/* diensten */
+.paper{background:radial-gradient(70% 50% at 100% 0,rgba(211,179,115,.22),transparent 70%),var(--paper);color:var(--paper-ink);--focus:#73592A;--spot:rgba(211,179,115,.3)}
+.paper .kicker{color:var(--brass-ink)}
+.paper h2{margin-bottom:32px}
+.services{display:grid;gap:48px;align-items:start}
+.services figure{aspect-ratio:4/3;overflow:hidden}
+.services img{width:100%;height:100%;object-fit:cover;object-position:60% center}
+.list{border-top:2px solid var(--paper-ink)}
+.list li{border-bottom:1px solid rgba(35,31,28,.18)}
+.list a{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:16px;align-items:center;padding:24px 8px;text-decoration:none}
+.list b{font:400 28px/1 var(--display);color:var(--brass-ink);font-variant-numeric:tabular-nums}
+.list strong{display:block;font:400 23px/1.25 var(--display)}
+.list div>span{display:block;margin-top:4px;font-size:15px;color:var(--paper-2)}
+.list .ico{transition:transform .25s var(--ease)}
+.list a:hover .ico{transform:translateX(5px)}
+@media(min-width:900px){
+  .services{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+  .services figure{aspect-ratio:3/4;position:sticky;top:104px}
+}
+
+/* band */
+.band{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(360px,44vw,520px);padding:120px 0 48px}
+.band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.band::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(22,19,17,.96),rgba(22,19,17,.7) 40%,rgba(22,19,17,.05) 80%)}
+.band .container{width:100%}
+.band p{max-width:520px;font:400 clamp(28px,3.8vw,44px)/1.15 var(--display)}
+
+/* faq */
+.faq{max-width:760px}
+.faq .head{margin-bottom:40px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item h3{font:inherit}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:76px;padding:16px 0;border:0;background:none;color:var(--ink);font:500 17px/1.45 var(--body);text-align:left;cursor:pointer}
+.faq-q:hover{color:var(--brass)}
+.faq-q .ico{color:var(--brass);transition:transform .3s var(--ease)}
+.faq-q[aria-expanded="true"] .ico{transform:rotate(180deg)}
+html:not(.js) .faq-q .ico{display:none}
+.faq-a{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--ease),visibility 0s}
+.faq-a>div{overflow:hidden;min-height:0}
+.faq-a p{padding:0 32px 28px 0;color:var(--ink-2)}
+.faq-item.closed .faq-a{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--ease),visibility 0s .35s}
+
+/* contact */
+.contact{position:relative;isolation:isolate;background:var(--raised);text-align:center}
+.contact::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 75% at 50% 0,rgba(211,179,115,.18),transparent 70%)}
+.contact .kicker{justify-content:center}
+.contact .kicker::after{content:'';width:32px;height:5px;border-block:1px solid currentColor}
+.contact-card{max-width:520px;margin:32px auto;border-top:1px solid var(--line)}
+.contact-card li{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.contact-card .ico{color:var(--brass)}
+.contact-card a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.contact .actions{justify-content:center}
+footer{padding:28px 24px;background:#0B0908;color:var(--muted);font-size:13px;text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin:0 10px;color:var(--ink);text-underline-offset:4px}
 </style>
 </head>
 <body>
-
 <a href="#main" class="skip-link">Naar hoofdinhoud</a>
-
 <div class="ws-bar">
-  Voorbeeldwebsite door WebStudio Groningen — Ook zoiets voor uw bedrijf? <a href="/">Terug naar WebStudio Groningen &rarr;</a>
+  <span class="ws-label">Voorbeeldwebsite<span class="ws-long">, gemaakt door WebStudio Groningen</span></span>
+  <span class="ws-links">
+    <a href="../../">&larr; Terug naar WebStudio Groningen</a>
+    <a href="../../aanvraag/" class="ws-demo">Gratis demo aanvragen</a>
+  </span>
 </div>
-
-<header class="nav-wrap">
-  <nav class="nav" aria-label="Hoofdnavigatie">
-    <a href="#" class="nav-brand">Voorbeeld Barbershop Groningen</a>
-    <div class="nav-links">
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a href="#main" class="brand"><strong>Voorbeeld Barbershop</strong><small>Groningen</small></a>
+    <nav class="nav-links" id="navLinks" aria-label="Hoofdnavigatie">
       <a href="#vakmanschap">Vakmanschap</a>
       <a href="#diensten">Diensten</a>
       <a href="#faq">Veelgestelde vragen</a>
-      <a href="#contact" class="nav-cta">Afspraak maken</a>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu openen">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu" role="region" aria-label="Mobiel menu">
-    <a href="#vakmanschap">Vakmanschap</a>
-    <a href="#diensten">Diensten</a>
-    <a href="#faq">Veelgestelde vragen</a>
-    <a href="#contact">Afspraak maken</a>
+    </nav>
+    <a href="#contact" class="nav-cta"><span>Afspraak<span class="cta-long"> maken</span></span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main id="main">
-
-  <!-- Hero -->
-  <section class="hero">
-    <img class="hero-img" src="./img/barber-stoel.jpg" alt="Klassieke kappersstoel in de barbershop met warm licht" width="1600" height="1000">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <span class="hero-tag">Barbershop in Groningen</span>
-      <h1>Vakmanschap voor de moderne man</h1>
-      <p class="hero-sub">Traditioneel knippen en scheren met oog voor detail. Neem plaats en laat het aan ons over.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-brass">Maak een afspraak</a>
-        <a href="#diensten" class="btn btn-outline-dark">Bekijk diensten</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Editorial: vakmanschap -->
-  <section id="vakmanschap">
+<main id="main" tabindex="-1">
+  <section class="hero" aria-label="Introductie">
+    <img class="hero-img" src="./img/barber-stoel.jpg" alt="Klassieke zwarte barbierstoel voor een groen betegelde wand met warm lamplicht" width="1280" height="720" fetchpriority="high">
     <div class="container">
-      <div class="editorial reveal">
-        <div class="editorial-img">
-          <img src="./img/barber-knippen.jpg" alt="Kapper aan het werk: nauwkeurig knippen bij een klant" width="800" height="1000" loading="lazy">
-        </div>
-        <div class="editorial-text">
-          <span class="section-tag">Ons ambacht</span>
-          <h2>Elk detail telt</h2>
-          <p>Bij Voorbeeld Barbershop Groningen draait alles om aandacht. Voor het haar, de baard en de man in de stoel. Geen haast, geen lopende band, maar een bezoek waar u ontspannen uitkomt.</p>
-          <p>Of u nu komt voor een strakke fade, een klassieke coupe of een verzorgde baard: wij nemen de tijd om het goed te doen.</p>
-          <a href="#contact" class="btn btn-outline-dark">Maak een afspraak</a>
+      <div class="hero-copy">
+        <p class="kicker">Barbershop in Groningen</p>
+        <h1>Vakmanschap voor de <span>moderne man</span></h1>
+        <p class="hero-sub">Traditioneel knippen en scheren met oog voor detail. Neem plaats en laat het aan ons over.</p>
+        <div class="actions">
+          <a href="#contact" class="btn btn-solid">Maak een afspraak <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#diensten" class="btn btn-line">Bekijk diensten</a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Diensten -->
-  <section class="section-light" id="diensten">
-    <div class="container">
-      <div class="diensten-layout reveal">
-        <div class="diensten-photo">
-          <img src="./img/barber-baard.jpg" alt="Baardverzorging met scheerkwast en warme handdoek" width="600" height="800" loading="lazy">
-        </div>
-        <div>
-          <span class="section-tag">Wat wij doen</span>
-          <h2>Diensten</h2>
-          <div class="diensten-list">
-            <div class="dienst-item">
-              <span class="dienst-num">01</span>
-              <div>
-                <h3>Knippen</h3>
-                <p>Wassen, knippen en stylen. Van klassieke coupes tot moderne fades, afgestemd op uw wensen.</p>
-              </div>
-            </div>
-            <div class="dienst-item">
-              <span class="dienst-num">02</span>
-              <div>
-                <h3>Baard trimmen</h3>
-                <p>Trimmen, contouren en verzorging. Een verzorgde baard maakt het verschil.</p>
-              </div>
-            </div>
-            <div class="dienst-item">
-              <span class="dienst-num">03</span>
-              <div>
-                <h3>Combi-behandeling</h3>
-                <p>Knippen en baard trimmen in een bezoek. De complete behandeling voor de moderne man.</p>
-              </div>
-            </div>
-            <div class="dienst-item">
-              <span class="dienst-num">04</span>
-              <div>
-                <h3>Hot towel shave</h3>
-                <p>Klassiek scheren met warme handdoek en scheerschuim. Een ritueel om van te genieten.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Detail band -->
-  <div class="detail-band reveal">
-    <img src="./img/barber-gereedschap.jpg" alt="Barbersgereedschap: schaar, tondeuse en scheerkwasten netjes uitgestald" width="1600" height="600" loading="lazy">
-    <div class="detail-band-overlay"></div>
-    <div class="detail-band-text">
-      <blockquote>Goed gereedschap, vaste hand, oog voor detail</blockquote>
-    </div>
+  <div class="rail">
+    <ul class="container">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Voorbeeldstraat 12, Groningen</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:0500000000">050 000 0000</a></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Openingstijden: neem contact op</li>
+    </ul>
   </div>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container">
-      <div class="reveal" style="text-align:center;margin-bottom:48px">
-        <span class="section-tag">Goed om te weten</span>
-        <h2>Veelgestelde vragen</h2>
+  <section id="vakmanschap" aria-labelledby="h-vak">
+    <div class="container editorial">
+      <div class="framed reveal"><figure><img src="./img/barber-knippen.jpg" alt="Kapper met zwarte handschoenen werkt een fade bij met de tondeuse" width="1152" height="864" loading="lazy"></figure></div>
+      <div class="reveal" style="--i:1">
+        <p class="kicker">Ons ambacht</p>
+        <h2 id="h-vak">Elk detail telt</h2>
+        <p class="body">Bij Voorbeeld Barbershop Groningen draait alles om aandacht. Voor het haar, de baard en de man in de stoel. Geen haast, geen lopende band, maar een bezoek waar u ontspannen uitkomt.</p>
+        <p class="body">Of u nu komt voor een strakke fade, een klassieke coupe of een verzorgde baard: wij nemen de tijd om het goed te doen.</p>
+        <a href="#contact" class="btn btn-line">Maak een afspraak</a>
       </div>
-      <div class="faq-grid">
+    </div>
+  </section>
+
+  <section class="paper" id="diensten" aria-labelledby="h-diensten">
+    <div class="container services">
+      <figure class="reveal"><img src="./img/barber-baard.jpg" alt="Barbier knipt een volle baard bij met schaar en kam" width="1152" height="864" loading="lazy"></figure>
+      <div class="reveal" style="--i:1">
+        <p class="kicker">Wat wij doen</p>
+        <h2 id="h-diensten">Diensten</h2>
+        <ol class="list">
+          <li><a href="#contact" class="spot"><b aria-hidden="true">01</b><div><strong>Knippen</strong><span>Wassen, knippen en stylen. Van klassieke coupes tot moderne fades, afgestemd op uw wensen.</span></div><svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#contact" class="spot"><b aria-hidden="true">02</b><div><strong>Baard trimmen</strong><span>Trimmen, contouren en verzorging. Een verzorgde baard maakt het verschil.</span></div><svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#contact" class="spot"><b aria-hidden="true">03</b><div><strong>Combi-behandeling</strong><span>Knippen en baard trimmen in één bezoek. De complete behandeling.</span></div><svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#contact" class="spot"><b aria-hidden="true">04</b><div><strong>Hot towel shave</strong><span>Klassiek scheren met warme handdoek en scheerschuim. Een ritueel om van te genieten.</span></div><svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Ons gereedschap">
+    <img src="./img/barber-gereedschap.jpg" alt="Tondeuse, scheermes, kam en scheerkwast netjes uitgestald op een houten blad" width="1152" height="864" loading="lazy">
+    <div class="container"><p class="reveal">Goed gereedschap, vaste hand, oog voor detail</p></div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="container faq">
+      <div class="head reveal">
+        <p class="kicker">Goed om te weten</p>
+        <h2 id="h-faq">Veelgestelde vragen</h2>
+      </div>
+      <div class="reveal">
         <div class="faq-item">
-          <button class="faq-trigger" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
-            <span>Moet ik van tevoren een afspraak maken?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="faq-content" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-            <div class="faq-content-inner">
-              <p>U kunt altijd binnenlopen, maar een afspraak garandeert dat u direct aan de beurt bent. Bel ons gerust om een tijd af te spreken.</p>
-            </div>
-          </div>
+          <h3><button type="button" class="faq-q" id="q1" aria-expanded="true" aria-controls="a1">Moet ik van tevoren een afspraak maken?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><p>U kunt altijd binnenlopen, maar met een afspraak bent u direct aan de beurt. Bel ons gerust om een tijd af te spreken.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
-            <span>Hoe lang duurt een knipbeurt?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="faq-content" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
-            <div class="faq-content-inner">
-              <p>Een standaard knipbeurt duurt ongeveer 30 minuten. Een combi-behandeling met baard duurt rond de 45 minuten.</p>
-            </div>
-          </div>
+          <h3><button type="button" class="faq-q" id="q2" aria-expanded="true" aria-controls="a2">Hoe lang duurt een knipbeurt?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><p>Een standaard knipbeurt duurt ongeveer 30 minuten. Een combi-behandeling met baard duurt rond de 45 minuten.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
-            <span>Kunnen kinderen ook terecht?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="faq-content" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
-            <div class="faq-content-inner">
-              <p>Zeker, kinderen zijn welkom. Onze kappers hebben ervaring met alle leeftijden.</p>
-            </div>
-          </div>
+          <h3><button type="button" class="faq-q" id="q3" aria-expanded="true" aria-controls="a3">Kunnen kinderen ook terecht?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><p>Zeker, kinderen zijn welkom. Onze kappers hebben ervaring met alle leeftijden.</p></div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-trigger" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
-            <span>Wat als ik niet tevreden ben?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="faq-content" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
-            <div class="faq-content-inner">
-              <p>Uw tevredenheid is belangrijk. Laat het direct weten en we passen het aan.</p>
-            </div>
-          </div>
+          <h3><button type="button" class="faq-q" id="q4" aria-expanded="true" aria-controls="a4">Wat als ik niet tevreden ben?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+          <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><p>Uw tevredenheid is belangrijk. Laat het direct weten en we passen het aan.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="contact-section" id="contact" style="border-top:1px solid var(--border)">
+  <section class="contact" id="contact" aria-labelledby="h-contact">
     <div class="container reveal">
-      <span class="section-tag">Afspraak maken</span>
-      <h2>Kom langs of bel</h2>
-      <div class="contact-details">
-        <div class="contact-line">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Voorbeeldstraat 12, Groningen</span>
-        </div>
-        <div class="contact-line">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <a href="tel:0500000000">050 000 0000</a>
-        </div>
-        <div class="contact-line">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <span>Openingstijden en afspraken: neem contact op</span>
-        </div>
-      </div>
-      <div class="contact-actions">
-        <a href="tel:0500000000" class="btn btn-brass">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Bel direct
-        </a>
-        <a href="#diensten" class="btn btn-outline-dark">Bekijk diensten</a>
+      <p class="kicker">Afspraak maken</p>
+      <h2 id="h-contact">Kom langs of bel</h2>
+      <ul class="contact-card">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Voorbeeldstraat 12, Groningen</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:0500000000">050 000 0000</a></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Openingstijden en afspraken: neem contact op</li>
+      </ul>
+      <div class="actions">
+        <a href="tel:0500000000" class="btn btn-solid"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Bel direct</a>
+        <a href="#diensten" class="btn btn-line">Bekijk diensten</a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
-  <div class="container">
-    Voorbeeld Barbershop Groningen &middot; Voorbeeldstraat 12, Groningen
-  </div>
+  <p>Voorbeeld Barbershop Groningen &middot; Voorbeeldstraat 12, Groningen</p>
+  <p><a href="../../">Terug naar WebStudio Groningen</a><a href="../../aanvraag/">Gratis demo aanvragen</a></p>
 </footer>
-
 <script>
 (function(){
-  /* Mobile nav */
-  var toggle=document.getElementById('navToggle');
-  var menu=document.getElementById('mobileMenu');
-  toggle.addEventListener('click',function(){
-    var open=menu.classList.toggle('active');
-    toggle.setAttribute('aria-expanded',open?'true':'false');
+  var head=document.getElementById('siteHead'),toggle=document.getElementById('navToggle'),menu=document.getElementById('navLinks');
+  function setMenu(open){
+    menu.classList.toggle('open',open);head.classList.toggle('menu-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Menu sluiten':'Menu openen');
-  });
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){
-      menu.classList.remove('active');
-      toggle.setAttribute('aria-expanded','false');
-      toggle.setAttribute('aria-label','Menu openen');
-    });
-  });
-
-  /* FAQ accordion */
-  document.querySelectorAll('.faq-trigger').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var expanded=btn.getAttribute('aria-expanded')==='true';
-      var panel=document.getElementById(btn.getAttribute('aria-controls'));
-      if(expanded){
-        btn.setAttribute('aria-expanded','false');
-        panel.style.maxHeight='0';
-      }else{
-        btn.setAttribute('aria-expanded','true');
-        panel.style.maxHeight=panel.scrollHeight+'px';
-      }
-    });
-  });
-
-  /* Scroll reveal */
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('js-reveal');
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var obs=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          e.target.classList.add('visible');
-          obs.unobserve(e.target);
-        }
-      });
-    },{threshold:0});
-    els.forEach(function(el){obs.observe(el)});
   }
-  setTimeout(function(){
-    els.forEach(function(el){el.classList.add('visible')});
-  },2500);
+  toggle.addEventListener('click',function(){setMenu(toggle.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus()}});
+  document.addEventListener('click',function(e){if(!head.contains(e.target))setMenu(false)});
+
+  var ticking=false;
+  function onScroll(){ticking=false;head.classList.toggle('scrolled',head.getBoundingClientRect().top<=0&&window.scrollY>8)}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  if(document.documentElement.classList.contains('rv')){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }
+
+  if(matchMedia('(hover: hover)').matches)document.querySelectorAll('.spot').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  });
+
+  var list=document.querySelector('[role="tablist"]');
+  if(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+    var select=function(i){
+      tabs.forEach(function(t,n){
+        t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden=n!==i;
+      });
+    };
+    list.hidden=false;select(0);
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){select(i)});
+      t.addEventListener('keydown',function(e){
+        var n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+        if(n===undefined)return;
+        e.preventDefault();select(n);tabs[n].focus();
+      });
+    });
+    document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){select(+a.getAttribute('data-tab'))})});
+  }
+
+  document.querySelectorAll('.faq-q').forEach(function(b){
+    var item=b.closest('.faq-item');
+    b.setAttribute('aria-expanded','false');item.classList.add('closed');
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',String(open));item.classList.toggle('closed',!open);
+    });
+  });
 })();
 </script>
 </body>

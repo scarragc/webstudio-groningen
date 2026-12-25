@@ -76,6 +76,13 @@ Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.j
 - GitHub Pages deployt automatisch na een push naar `main`.
 - **Cloudflare Pages (webstudiogroningen.pages.dev) deployt niet automatisch.** Upload de sitebestanden handmatig (Cloudflare-dashboard, of `wrangler pages deploy` na `wrangler login`), zonder `.git` en `*.md`.
 
-### Openstaand
+## Upgrade voorbeeldpagina's (25 december 2026)
 
-- Op de drie voorbeeldpagina's is de tekst in de knop rechtsboven in de header slecht leesbaar (grijs op gekleurde achtergrond). Niet aangepast, viel buiten de opdracht.
+- `voorbeelden/{salon,garage,barbershop}/index.html` opnieuw vormgegeven op het niveau van de homepage. Vervangt de stijlbeschrijving uit Batch 4; teksten, foto's en fictieve gegevens zijn gelijk gebleven op kleine taalcorrecties en korte toevoegingen na (dienstenstrook, adresregel, contactlink onder behandelingen en diensten).
+- Salon: lichte hero met boogvormige foto. Garage: technisch raster, afgeschuinde foto's, dienstenstrook en vier werkstappen. Barbershop: donkere hero, contactregel en sticky foto bij de diensten.
+- Elke pagina blijft een zelfstandig HTML-bestand. Header, promobalk, menu, tabs/FAQ en reveals zijn in de drie bestanden gelijk opgezet: een wijziging daarin op alle drie doorvoeren.
+- Knop rechtsboven opgelost (`.head-inner a.nav-cta`, buiten `.nav-links`). Contrast: salon 6,7:1, garage 5,9:1, barbershop 9,2:1; ook op mobiel zichtbaar.
+- Promobalk linkt naar `../../` en `../../aanvraag/` en scrolt nu mee weg; alleen de header blijft staan. De links staan ook in de footer.
+- Zonder JavaScript zijn menu, alle tabpanelen en alle FAQ-antwoorden zichtbaar.
+- Homepage-previews opnieuw gemaakt: desktop 1200x750 (viewport 1280x800), card 720x450, mobiel 420x840 (viewport 390x780), zonder `.ws-bar`. Voor salon en garage is de herohoogte bij de desktopopname opgerekt tot de viewport.
+- Cloudflare Pages moet nog handmatig geüpload worden (zie Deploy hierboven).
