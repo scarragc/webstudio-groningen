@@ -155,11 +155,36 @@
     else window.location.href = url;
   }
 
+  // Bewaart de aanvraag op de achtergrond. Mag de WhatsApp-/e-mailflow nooit hinderen.
+  var bewaard = '';
+  function bewaar(w) {
+    try {
+      var data = {};
+      Object.keys(w).forEach(function (k) { data[k] = schoon(w[k]); });
+      data.hp_veld = document.getElementById('hp_veld').value;
+      var body = JSON.stringify(data);
+      if (body === bewaard) return;
+      bewaard = body;
+      var opnieuw = function () { bewaard = ''; };
+      var baken = function () {
+        try { navigator.sendBeacon('/api/intake', new Blob([body], { type: 'application/json' })); } catch (e) { opnieuw(); }
+      };
+      if (window.fetch) {
+        window.fetch('/api/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
+          .then(function (res) { if (!res.ok) opnieuw(); }, opnieuw)
+          .catch(function () {});
+      } else {
+        baken();
+      }
+    } catch (e) { /* bewust stil */ }
+  }
+
   function verstuur(maakLink, app) {
     if (!geldig()) return;
     handmatig.hidden = true;
     var w = waarden();
     var tekst = samenvatting(w);
+    bewaar(w);
     var link = maakLink(tekst, w.bedrijfsnaam);
     if (!link.lang) {
       meld(app + ' wordt geopend. Kijk je bericht na en druk daar op verzenden.');

@@ -58,7 +58,7 @@ Drie publieke voorbeeldpagina's opgewaardeerd naar agency-niveau (€2.500-klass
 
 Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.js`. Staat op noindex. Sinds de homepage-upgrade linken de knoppen ‘Gratis demo aanvragen’ op de homepage ernaartoe.
 
-- Geen backend, opslag, cookies of tracking. De ingevulde tekst gaat naar de WhatsApp- of mail-app van de klant (`wa.me/31644691038`, `mailto:webstudiogroningen@outlook.com`), of naar het klembord.
+- Geen cookies of tracking. Sinds 26 december 2026 wordt de aanvraag bij ‘versturen’ ook opgeslagen via `POST /api/intake` (zie Beheerpaneel). De ingevulde tekst gaat naar de WhatsApp- of mail-app van de klant (`wa.me/31644691038`, `mailto:webstudiogroningen@outlook.com`), of naar het klembord.
 - Verplicht: bedrijfsnaam en naam (ook bij "Kopieer overzicht").
 - Lange berichten (WhatsApp-URL > 4000, mailto > 1800 tekens) worden gekopieerd; de app opent met een korte tekst.
 - Prijzen staan vast in de HTML: €350 eenmalig en €35/mnd, gelijk aan de homepage. Bij een prijswijziging beide aanpassen.
@@ -74,7 +74,7 @@ Intakeformulier voor klanten: `aanvraag/index.html`, `aanvraag.css`, `aanvraag.j
 ### Deploy
 
 - GitHub Pages deployt automatisch na een push naar `main`.
-- **Cloudflare Pages (webstudiogroningen.pages.dev) deployt niet automatisch.** Upload de sitebestanden handmatig (Cloudflare-dashboard, of `wrangler pages deploy` na `wrangler login`), zonder `.git` en `*.md`.
+- **Cloudflare Pages (webstudiogroningen.pages.dev) deployt niet automatisch.** Gebruik `/root/hop168-deploy.sh` op de server (zie Beheerpaneel). Niet meer via het dashboard uploaden en niet `wrangler pages deploy .`: dan ontbreken de Functions of komen interne bestanden online.
 
 ## Upgrade voorbeeldpagina's (25 december 2026)
 
@@ -129,3 +129,48 @@ Gebouwd op de patronen van de Scrolltide AI Studio-skill, in plain HTML/CSS/JS (
 - Header, demobalk, reveals, FAQ en formulierscript zijn in de drie bestanden gelijk opgezet: wijzigingen overal doorvoeren.
 - Bedrijfsgegevens en diensten komen uit de opdracht. Vóór publiek gebruik door het bedrijf zelf laten bevestigen.
 - Cloudflare Pages moet apart gedeployed worden (zie Deploy hierboven).
+
+## Beheerpaneel `/admin/` (26 december 2026)
+
+Privé paneel: overzicht, klanten en projecten, live-status, facturen en aanvragen. Noindex en nergens op de site gelinkt. Cloudflare Pages Functions + D1 (gratis laag).
+
+**Status: gebouwd en lokaal getest, nog niet live** (wrangler was niet ingelogd). D1-database, secrets en seed bestaan pas na het deployscript.
+
+### Bestanden
+
+- `admin/` — UI (`index.html`, `admin.js`, `admin.css`, `phone.js`) en printbare factuur (`factuur/`).
+- `functions/api/[[path]].js` — router; `functions/_lib/` — `auth.js`, `data.js`, `statuscheck.js`, `util.js`.
+- `migrations/0001_admin_schema.sql` — alleen schema. `wrangler.toml` — D1-binding `DB`. `_headers` — noindex, CSP en no-store voor `/admin/*`.
+
+### Endpoints
+
+- Publiek: `POST /api/intake` (honeypot `hp_veld`, lengtelimieten, 5 per uur per IP en 50 per uur totaal).
+- Zonder sessie: `POST /api/admin/login`, `POST /api/admin/logout`.
+- Met sessie: `GET me`, `GET stats`, `POST change-password`, `POST status-check`, `clients` (GET/POST, `:id` GET/PUT/DELETE), `invoices` (idem, plus `:id/pay`), `intake` (GET, `:id` PUT/DELETE, `:id/convert`), alle onder `/api/admin/`.
+
+### Beveiliging en gedrag
+
+- Secrets (Pages): `ADMIN_PASSWORD_HASH` (PBKDF2-SHA256, 100000 iteraties) en `ADMIN_SESSION_SECRET`.
+- Beginwachtwoord staat op de server in `/root/.webstudio-admin-pass`. Een in het paneel gewijzigd wachtwoord staat als hash in `admin_settings` en gaat voor. Vergeten: verwijder daar de rij `password_hash`.
+- Sessiecookie 8 uur; wachtwoordwijziging maakt andere sessies ongeldig. Uitloggen wist alleen de cookie in die browser.
+- Login: 5 mislukte pogingen per IP per 15 minuten. Muterende verzoeken vereisen de eigen Origin.
+- Factuurnummers (`WSG-jaar-nnn`) worden niet hergebruikt. Een klant met facturen kan niet worden verwijderd.
+- Statuscheck: alleen publieke http(s)-adressen op standaardpoorten; namen die naar een privé-IP wijzen worden niet apart opgezocht. Eigen `pages.dev`-pagina’s via de asset-binding.
+- Geeft inloggen live fout 1102 (CPU-limiet gratis laag), dan moet het aantal iteraties omlaag (in de hash en in `auth.js`).
+
+### Deploy
+
+1. `wrangler login`, of zet `CLOUDFLARE_API_TOKEN` (Pages Edit + D1 Edit).
+2. `/root/hop168-deploy.sh` (andere productiebranch dan `main`: `PRODUCTION_BRANCH=…`). Deployt alleen gecommitte bestanden.
+3. Commit daarna `wrangler.toml` met het echte database-ID (geen secret).
+
+### Lokaal testen
+
+`wrangler pages dev` nam de D1-binding niet uit `wrangler.toml` over; geef `--d1 DB=<id>` mee. Zet `.dev.vars` in een kopie buiten de repo.
+
+### Open punten
+
+- Factuur heeft geen KvK-, btw-nummer, adres of betaalgegevens; aanvullen voordat hij als officiële factuur wordt gebruikt.
+- Privacyverklaring noemt nog niet de gegevens van zelf benaderde bedrijven.
+- Voorwaarden voor opzeggen en terugbetalen van de €35 per maand ontbreken nog.
+- GitHub Pages serveert deze repo ook; daar toont `/admin/` alleen een inlogscherm zonder werkende API en wordt een aanvraag niet opgeslagen.

@@ -1,0 +1,13 @@
+# Cloudflare Pages-configuratie. Geen secrets hierin: die staan als Pages secrets
+# (ADMIN_PASSWORD_HASH, ADMIN_SESSION_SECRET). Niet `wrangler pages deploy .` draaien,
+# zie HANDOFF.md.
+name = "webstudiogroningen"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webstudio-groningen-db"
+# Wordt vervangen door het echte ID zodra de database bestaat.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

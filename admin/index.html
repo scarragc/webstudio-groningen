@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F172A">
+  <title>Beheer — WebStudio Groningen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<noscript><p class="box">Het beheerpaneel werkt alleen met JavaScript.</p></noscript>
+
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="box">
+    <h1>WebStudio Groningen</h1>
+    <p class="muted">Log in om het beheer te openen.</p>
+    <label for="password">Wachtwoord</label>
+    <input id="password" type="password" autocomplete="current-password" required maxlength="200">
+    <button class="btn primary" type="submit">Inloggen</button>
+    <p class="error" id="loginError" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap top-row">
+      <p class="brand">WebStudio <span>Groningen</span> · beheer</p>
+      <div class="actions">
+        <button class="btn ghost" id="btnPassword" type="button">Wachtwoord</button>
+        <button class="btn ghost" id="btnLogout" type="button">Uitloggen</button>
+      </div>
+    </div>
+    <div class="wrap tabs" role="tablist" aria-label="Onderdelen">
+      <button role="tab" id="tab-overzicht" aria-controls="panel" data-tab="overzicht">Overzicht</button>
+      <button role="tab" id="tab-klanten" aria-controls="panel" data-tab="klanten">Klanten &amp; Projecten</button>
+      <button role="tab" id="tab-status" aria-controls="panel" data-tab="status">Live-status</button>
+      <button role="tab" id="tab-facturen" aria-controls="panel" data-tab="facturen">Facturen</button>
+      <button role="tab" id="tab-aanvragen" aria-controls="panel" data-tab="aanvragen">Aanvragen</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section id="panel" role="tabpanel" tabindex="0"></section>
+  </main>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form id="dialogForm" novalidate>
+    <h2 id="dialogTitle"></h2>
+    <div id="dialogFields" class="fields"></div>
+    <p class="error" id="dialogError" role="alert"></p>
+    <div class="actions end">
+      <button class="btn" type="button" id="dialogCancel">Annuleren</button>
+      <button class="btn primary" type="submit" id="dialogSave">Opslaan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/admin/phone.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

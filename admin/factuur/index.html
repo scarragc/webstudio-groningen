@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Factuur — WebStudio Groningen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/factuur/factuur.css">
+</head>
+<body>
+  <div class="bar">
+    <button type="button" id="print" hidden>Printen of opslaan als PDF</button>
+    <p id="message" role="status">Factuur laden…</p>
+  </div>
+  <main id="invoice" class="sheet" hidden>
+    <header>
+      <div>
+        <p class="brand">WebStudio <span>Groningen</span></p>
+        <p>webstudiogroningen@outlook.com<br>06 4469 1038</p>
+      </div>
+      <div class="right">
+        <h1>Factuur</h1>
+        <p id="number"></p>
+        <p id="draft" class="draft" hidden>CONCEPT</p>
+      </div>
+    </header>
+    <section class="meta">
+      <div><h2>Aan</h2><p id="to"></p></div>
+      <dl>
+        <dt>Factuurdatum</dt><dd id="issue"></dd>
+        <dt>Vervaldatum</dt><dd id="due"></dd>
+        <dt id="paidLabel" hidden>Betaald op</dt><dd id="paid" hidden></dd>
+      </dl>
+    </section>
+    <table>
+      <thead><tr><th scope="col">Omschrijving</th><th scope="col">Type</th><th scope="col" class="right">Bedrag</th></tr></thead>
+      <tbody><tr><td id="description"></td><td id="type"></td><td id="amount" class="right"></td></tr></tbody>
+      <tfoot><tr><th scope="row" colspan="2">Totaal</th><td id="total" class="right"></td></tr></tfoot>
+    </table>
+    <p class="thanks">Bedankt voor je opdracht. Vragen over deze factuur? Mail of app ons gerust.</p>
+  </main>
+  <script src="/admin/factuur/factuur.js"></script>
+</body>
+</html>
